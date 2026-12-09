@@ -97,3 +97,43 @@ li {
   background: var(--darknavy);
   color: var(--blue);
 }
+
+@media (min-width: 800px) {
+  h1 {
+    color: var(--darknavy);
+    margin-bottom: 1rem;
+    font-family: "oso-sans", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+    margin-top: 50px;
+    font-size: 55px;
+  }
+
+  h2 {
+    color: var(--darknavy);
+    margin-bottom: 1rem;
+    font-family: "oso-sans", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    margin-top: 50px;
+    font-size: 48px;
+  }
+
+  h3 {
+    color: var(--darknavy);
+    margin-bottom: 1rem;
+    font-family: "oso-sans-semicondensed", sans-serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 30px;
+  }
+
+  p {
+    color: var(--darknavy);
+    margin-bottom: 1rem;
+    font-family: "oso-sans-semicondensed", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+  }
+}
