@@ -1,0 +1,61 @@
+---
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div>
+    <nav class="site-nav" aria-label="Hovedmenu">
+      <ul>
+        <li>
+          <a href="/" aria-current={pathname === "/" ? "page" : undefined}>
+            <img src="" alt="sonny logo" />
+          </a>
+        </li>
+        <li>
+          <a href="/locations" aria-current={pathname === "/locations" ? "page" : undefined}>
+            LOCATIONS
+          </a>
+        </li>
+        <li>
+          <a href="/menu" aria-current={pathname === "/menu" ? "page" : undefined}>
+            MENU
+          </a>
+        </li>
+        <li>
+          <a href="/merch" aria-current={pathname === "/merch" ? "page" : undefined}>
+            SONNY AT HOME
+          </a>
+        </li>
+        <li>
+          <a href="/about" aria-current={pathname === "/about" ? "page" : undefined}>
+            MEET SONNY
+          </a>
+        </li>
+        <li class="button">
+          <a href="/booking" aria-current={pathname === "/booking" ? "page" : undefined}>
+            BOOKING
+          </a>
+        </li>
+
+        <a href="https://www.instagram.com/sonny.cph/" target="_blank" aria-label="instagram">
+          <img src="instagramLOGO.svg" alt="instagram logo" />
+        </a>
+      </ul>
+    </nav>
+  </div>
+</header>
+<style>
+  @media (min-width: 800px) {
+    .site-header {
+      background-color: var(--primary);
+      border-bottom: 5px var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+  }
+</style>
