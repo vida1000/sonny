@@ -1,5 +1,33 @@
 ---
 import Layout from "../layout/Layout.astro";
+import Location from "../components/Location.astro";
+
+import location1 from "../assets/sonny_img/frb_front.png";
+import location2 from "../assets/sonny_img/frb_front.png";
+import location3 from "../assets/sonny_img/oesterbro_front.png";
 ---
 
-<Layout />
+<Layout>
+  <h1>PLANNING A VISIT?</h1>
+  <p>During the weekends we are often quite busy, but we do our best to make space for guests without reservations as well and make your time here comfortable.</p>
+  <p>We do though recommend that you book a table in the busy hours around lunch in the weekdays and breakfasts and lunch in the weekends.</p>
+  <p>For parties more than 6 people please contact us at hello@sonnycph.dk or +45 33147272.</p>
+
+  <!-- lokationcards -->
+  <div class="locations-grid">
+    <Location image={location1} title="KØBENHAVN K" address="Rådhusstræde 5" />
+
+    <Location image={location2} title="FREDERIKSBERG C" address="Frederiksberg Allé 12" />
+
+    <Location image={location3} title="ØSTERBRO" address="Østerbrogade 56" />
+  </div>
+  <div>
+    <button class="button">BOOK A TABLE</button>
+  </div>
+  <div>
+    <button class="button">BOOK A TABLE</button>
+  </div>
+  <div>
+    <button class="button">BOOK A TABLE</button>
+  </div>
+</Layout>

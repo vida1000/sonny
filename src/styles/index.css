@@ -10,12 +10,6 @@
   height: 100%;
   object-fit: cover;
 }
-.locations-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  padding: 30px;
-}
 
 /* grid-column bestemmer, hvilken kolonne et element skal placeres i - grid-column: 1 betyder, at billedet placeres i første kolonne. */
 
@@ -62,12 +56,5 @@
   }
   .img10 {
     grid-column: 2;
-  }
-
-  .locations-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    max-width: 1000px;
-    margin: auto;
   }
 }
