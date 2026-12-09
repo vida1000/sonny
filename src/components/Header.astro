@@ -5,10 +5,10 @@ const pathname = Astro.url.pathname;
 <header class="site-header">
   <div>
     <nav class="site-nav" aria-label="Hovedmenu">
-      <ul>
-        <li>
-          <a href="/" aria-current={pathname === "/" ? "page" : undefined}>
-            <img src="" alt="sonny logo" />
+      <ul class="nav-grid">
+        <li class="logo">
+          <a href="/">
+            <img src="/sonnyLOGO.svg" alt="Sonny logo" />
           </a>
         </li>
         <li>
@@ -37,9 +37,11 @@ const pathname = Astro.url.pathname;
           </a>
         </li>
 
-        <a href="https://www.instagram.com/sonny.cph/" target="_blank" aria-label="instagram">
-          <img src="instagramLOGO.svg" alt="instagram logo" />
-        </a>
+        <li class="instagram">
+          <a href="https://www.instagram.com/sonny.cph/" target="_blank" aria-label="Instagram">
+            <img src="/instagramLOGO.svg" alt="Instagram" />
+          </a>
+        </li>
       </ul>
     </nav>
   </div>
@@ -48,14 +50,36 @@ const pathname = Astro.url.pathname;
   @media (min-width: 800px) {
     .site-header {
       background-color: var(--primary);
-      border-bottom: 5px var(--primary);
-      display: flex;
-      flex-wrap: wrap;
+      padding: 10px 24px;
+    }
+
+    .site-nav {
+      width: 100%;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr repeat(4, auto) auto auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 2rem;
-      padding-top: 10px;
-      padding-bottom: 10px;
+      gap: 25px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+
+    .logo img {
+      width: 60px;
+      height: auto;
+    }
+
+    .instagram img {
+      width: 70%;
+      display: block;
+    }
+
+    .nav-grid a {
+      text-decoration: none;
     }
   }
 </style>
