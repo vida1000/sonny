@@ -1,5 +1,51 @@
 ---
 import Layout from "../layout/Layout.astro";
+import "../styles/index.css";
+import Location from "../components/Location.astro";
+
+import location1 from "../assets/sonny_img/frb_front.png";
+import location2 from "../assets/sonny_img/frb_front.png";
+import location3 from "../assets/sonny_img/oesterbro_front.png";
+
+import img1 from "../assets/sonny_img/forside_grid1.png";
+import img2 from "../assets/sonny_img/forside_grid2.png";
+import img3 from "../assets/sonny_img/forside_grid3.png";
+import img4 from "../assets/sonny_img/forside_grid4.png";
+import img5 from "../assets/sonny_img/forside_grid5.png";
+import img6 from "../assets/sonny_img/forside_grid6.png";
+import img7 from "../assets/sonny_img/forside_grid7.png";
+import img8 from "../assets/sonny_img/forside_grid8.png";
+import img9 from "../assets/sonny_img/forside_grid9.png";
+import img10 from "../assets/sonny_img/forside_grid10.png";
 ---
 
-<Layout />
+<Layout>
+  <button class="button">BOOKING</button>
+  <!-- hero sektion video -->
+  <!-- <video class="herovideo" autoplay loop playsinline>
+    <source src="/herovideo.mov" type="video/mp4" />
+  </video> -->
+
+  <!-- lokationcards -->
+  <div class="locations-grid">
+    <Location image={location1} title="KØBENHAVN K" address="Rådhusstræde 5" />
+
+    <Location image={location2} title="FREDERIKSBERG C" address="Frederiksberg Allé 12" />
+
+    <Location image={location3} title="ØSTERBRO" address="Østerbrogade 56" />
+  </div>
+
+  <!-- billedgalleri -->
+  <div class="gallery">
+    <img class="img1" src={img1.src} alt="plated toast" />
+    <img class="img2" src={img2.src} alt="frederiksberg interior" />
+    <img class="img3" src={img3.src} alt="østerbro outside" />
+    <img class="img4" src={img4.src} alt="man making coffee" />
+    <img class="img5" src={img5.src} alt="sonny sign" />
+    <img class="img6" src={img6.src} alt="green juice" />
+    <img class="img7" src={img7.src} alt="table at frederiksberg location" />
+    <img class="img8" src={img8.src} alt="plated food" />
+    <img class="img9" src={img9.src} alt="visitors at østerbrogade" />
+    <img class="img10" src={img10.src} alt="interior lamp frederiksberg" />
+  </div>
+</Layout>
