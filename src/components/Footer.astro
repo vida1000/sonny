@@ -1,0 +1,72 @@
+---
+---
+
+<footer class="footer-container">
+  <div class="opening-hours">
+    <div class="opening-title">
+      <h1>OPENING HOURS</h1>
+    </div>
+    <div class="location">
+      <h3>Rådhusstræde 5</h3>
+      <p>Monday-Friday: 7.30-17.00</p>
+      <p>Saturday & Sunday: 8.30-17.00</p>
+      <p>Kitchen closes at 15.30 every day</p>
+    </div>
+    <div class="location">
+      <h3>Frederiksberg Allé 12</h3>
+      <p>Monday-Friday: 8.00-18.00</p>
+      <p>Saturday: 8.30-18.00</p>
+      <p>Sunday: 8.30-17.00</p>
+      <p>Kitchen closes at 15.00 every day</p>
+    </div>
+    <div class="location">
+      <h3>Østerbrogade 56</h3>
+      <p>Monday-Friday: 7.30-18.00</p>
+      <p>Saturday & Sunday 8.30-18.00</p>
+      <p>Kitchen closes at 15.00 every day except weekends 15.30</p>
+    </div>
+  </div>
+  <div>
+    <div class="contact">
+      <h1>GET IN TOUCH</h1>
+      <p>Email: hello@sonnycph.dk</p>
+      <p>Work with us: job@sonnycph.dk</p>
+      <p>Phone Rådhusstræde 5 +45 33147272</p>
+      <p>Phone Frederiksberg Allé 12 +45 53891820</p>
+      <p>Phone Østerbrogade 56 +45 55625600</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-container {
+    background-color: var(--blue);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 40px;
+  }
+
+  @media (min-width: 800px) {
+    .footer-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .opening-hours {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .opening-title {
+      grid-column: 1 / 4;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
