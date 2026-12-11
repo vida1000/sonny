@@ -1,0 +1,76 @@
+---
+const { image, address, title, } = Astro.props
+---
+
+
+<div class="location-box">
+     <img 
+     class="location-img" 
+     src={image.src} 
+     alt={`${title}, ${address}`} 
+     />
+
+     <div class="location-text">
+    <h2>{address}</h2>
+    <h3>{title}</h3>
+    <slot/>
+</div>
+
+
+ </div>
+
+ <style>
+
+.location-box{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px;
+    width: 100%;
+}
+
+.location-img{
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+@media (min-width: 800px){
+    .location-box{
+    grid-template-columns: 1fr 1fr;
+    flex-direction: row;
+    padding: 20px;
+    gap: 20px;
+    }
+
+    .location-img{
+        height: auto;
+    }
+   
+}
+
+@media (min-width: 800px){
+    .grid_frb .location-box{
+        grid-column: 1;
+    }
+
+    .grid_frb .location-box{
+        grid-column: 2;
+    }
+
+    
+}
+
+
+
+
+
+
+
+
+
+
+
+
+ </style>
+  

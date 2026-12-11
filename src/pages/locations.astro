@@ -1,5 +1,61 @@
 ---
 import Layout from "../layout/Layout.astro";
+import "../styles/location.css";
+import Locationsitecard from "../components/Locationsitecard.astro";
+
+import image1 from "../assets/sonny_img/indre_indoor.png";
+import image2 from "../assets/sonny_img/frb_indoor.png";
+import image3 from "../assets/sonny_img/oesterbro_indoor.png";
 ---
 
-<Layout />
+<Layout>
+
+<h1>LOCATIONS</h1>
+
+ <!-- lokationer grid -->
+
+ 
+
+ <Locationsitecard image={image1} address="RÅDHUSSTRÆDE 5" title="KØBENHAVN K"
+>
+
+<p>Monday - Friday 7:30-17:00<br>
+    Saturday & Sunday 8:30-17:00
+</p>
+<p>Kitchen closes at 15:30 every day</p>
+
+        <a href="/menu" class="button">BOOKING</a>
+    
+</Locationsitecard>
+
+
+
+  
+ <Locationsitecard class="grid_frb" image={image2} address="FREDERIKSBERG ALLE 12" title="FREDERIKSBERG C"
+ 
+>
+    <section class="grid_frb"></section>
+ <p>Monday - Friday 8.00-18.00<br>
+Saturday 8:30- 18.00<br>
+Sunday 8.30-17.00</p>
+
+<p>Kitchen closes at 15.00 every day</p>
+
+  <a href="/menu" class="button">BOOKING</a>
+
+</Locationsitecard>
+
+ 
+ <Locationsitecard image={image3} address="ØSTERBROGADE 56" title="ØSTERBRO"
+>
+
+
+ <p>Monday - Friday 7.30-18.00<br>
+Saturday & Sunday 8.30-18.00</p>
+<p>Kitchen closes at 15.00 except weekends 15.30</p>
+   <a href="/menu" class="button">BOOKING</a>
+
+ </Locationsitecard>
+
+
+</Layout>
