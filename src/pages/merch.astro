@@ -1,5 +1,74 @@
 ---
+import type { GetStaticPaths } from "astro";
 import Layout from "../layout/Layout.astro";
+import MerchCard from "../components/Merchcard.astro";
+
+
+import merch1 from "../assets/sonny_img/merch_limitededition.png";
+import merch2 from "../assets/sonny_img/merch_sonnyxcabramug.png";
+import merch3 from "../assets/sonny_img/merch_placeholder.png";
+import merch4 from "../assets/sonny_img/merch_longsleeve.png";
+import merch5 from "../assets/sonny_img/merch_granola.png";
+import merch6 from "../assets/sonny_img/merch_keepcup.png";
+import merch7 from "../assets/sonny_img/merch_totebag.png";
+import merch8 from "../assets/sonny_img/merch_matchagranola.png";
+import merch9 from "../assets/sonny_img/merch_box.png";
+
 ---
 
-<Layout />
+<Layout>
+<main>
+<section>
+    <h1>A little something from Sonny  </h1>
+    <p>Take a look at some of our favourite Sonny goods. From everyday essentials to limited editions, there's a little something for everyone.</p>
+    <p><strong>Available exclusively at our cafés.</strong></p>
+</section>    
+<section class="merch-grid">
+   <div><MerchCard image={merch1} title="Sonny 10-year anniversary cap - limited edition" price="COMING SOON" /></div>
+   <div><MerchCard image={merch2} title="Sonny x Cabra mug" price="275" /></div>
+   <div><MerchCard image={merch3} title="Sonny to-go termocup" price="249" /> </div>
+   <div><MerchCard image={merch4} title="Sonny long sleeve " price="399" /></div>
+   <div><MerchCard image={merch5} title="Matcha coconut roasted granola" price="89" /></div>
+   <div><MerchCard image={merch6} title="Sonny Juice KeepCup" price="150" /></div> 
+   <div><MerchCard image={merch7} title="Sonny tote bag" price="120" /></div> 
+   <div><MerchCard image={merch8} title="Honey roasted granola" price="89" /></div> 
+   <div><MerchCard image={merch9} title="Sonny x LA CABRA collaboration box" price="175" /></div> 
+</section>
+
+</main>
+</Layout>
+
+
+<style>
+    .merch-grid {
+        display: grid;
+        gap: 25px;
+        max-width: 1000px;
+        margin: 6rem auto;
+    }
+
+
+@media (min-width: 800px) {
+    .merch-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(6, 1fr);
+    }
+
+    .merch-grid div:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+
+    .merch-grid div:nth-child(4) {
+        grid-column: 2;
+        grid-row: 3 / span 2;
+    }
+
+    .merch-grid div:nth-child(7) {
+        grid-column: 1;
+        grid-row: 5 / span 2;
+    }
+
+}
+
+</style>
