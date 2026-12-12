@@ -22,14 +22,25 @@ import merch9 from "../assets/sonny_img/merch_box.png";
     <h1>A little something from Sonny  </h1>
     <p>Take a look at some of our favourite Sonny goods. From everyday essentials to limited editions, there's a little something for everyone.</p>
     <p><strong>Available exclusively at our cafés.</strong></p>
-</section>    
+</section>   
+
+
+ <!-- grid med stort billede til højre -->
 <section class="merch-grid">
    <div><MerchCard image={merch1} title="Sonny 10-year anniversary cap - limited edition" price="COMING SOON" /></div>
    <div><MerchCard image={merch2} title="Sonny x Cabra mug" price="275" /></div>
    <div><MerchCard image={merch3} title="Sonny to-go termocup" price="249" /> </div>
+</section>
+
+<!-- grid med stort billede til venstre -->
+<section class="merch-row-reverse">
    <div><MerchCard image={merch4} title="Sonny long sleeve " price="399" /></div>
    <div><MerchCard image={merch5} title="Matcha coconut roasted granola" price="89" /></div>
    <div><MerchCard image={merch6} title="Sonny Juice KeepCup" price="150" /></div> 
+ </section>
+
+ <!-- grid med stort billede til højre -->
+ <section class="merch-grid">
    <div><MerchCard image={merch7} title="Sonny tote bag" price="120" /></div> 
    <div><MerchCard image={merch8} title="Honey roasted granola" price="89" /></div> 
    <div><MerchCard image={merch9} title="Sonny x LA CABRA collaboration box" price="175" /></div> 
@@ -40,6 +51,9 @@ import merch9 from "../assets/sonny_img/merch_box.png";
 
 
 <style>
+
+
+/* MERCH GRID STYLING */
     .merch-grid {
         display: grid;
         gap: 25px;
@@ -47,26 +61,39 @@ import merch9 from "../assets/sonny_img/merch_box.png";
         margin: 6rem auto;
     }
 
-
-@media (min-width: 800px) {
-    .merch-grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(6, 1fr);
+     .merch-row-reverse {
+        display: grid;
+        gap: 25px;
+        max-width: 1000px;
+        margin: 6rem auto;
     }
 
+
+/*desktop*/
+@media (min-width: 800px) {
+/* grid med stort billede til højre */
+    .merch-grid {
+        grid-template-columns: 1.5fr 1fr;
+        grid-template-rows: repeat(3, auto); /*sat rows på auto så griddet justerer højden efter indholdets størrelse*/
+    }
+
+/* grid med stort billede til venstre */
+    .merch-row-reverse {
+        grid-template-columns: 1fr 1.5fr;
+        grid-template-rows: repeat(3, auto);
+    }
+
+
+ /* kalder på first child i alle merch-grids*/
     .merch-grid div:nth-child(1) {
         grid-column: 1;
         grid-row: 1 / span 2;
     }
 
-    .merch-grid div:nth-child(4) {
+    /* kalder på first child i alle merch-row-reverse grids*/
+    .merch-row-reverse div:nth-child(1) {
         grid-column: 2;
-        grid-row: 3 / span 2;
-    }
-
-    .merch-grid div:nth-child(7) {
-        grid-column: 1;
-        grid-row: 5 / span 2;
+        grid-row: 1 / span 2;
     }
 
 }
