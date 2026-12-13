@@ -47,6 +47,11 @@ const pathname = Astro.url.pathname;
   </div>
 </header>
 <style>
+  .site-header{ 
+  position: sticky;
+  top: 0
+  }
+
   @media (min-width: 800px) {
     .site-header {
       background-color: var(--primary);
@@ -81,5 +86,6 @@ const pathname = Astro.url.pathname;
     .nav-grid a {
       text-decoration: none;
     }
+  
   }
 </style>
