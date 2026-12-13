@@ -91,7 +91,7 @@ li {
   font-family: "Barlow Condensed", sans-serif;
   font-weight: bold;
   margin-block: 20px;
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 .button:hover {
   transform: scale(1.1);
