@@ -3,14 +3,9 @@ const { image, address, title, } = Astro.props
 ---
 
 
-<div class="location-box">
-     <img 
-     class="location-img" 
-     src={image.src} 
-     alt={`${title}, ${address}`} 
-     />
-
-     <div class="location-text">
+<div class="location-box"> 
+    <img class="location-img" src={image.src}  alt={`${title}, ${address}`} />
+    <div class="location-text">
     <h2>{address}</h2>
     <h3>{title}</h3>
     <slot/>
@@ -51,9 +46,6 @@ font-size: 0.8rem;
 grid-template-columns: 1fr 1fr;
 gap: 20px;
 }
-}
-
-@media (min-width: 800px){
 .location-box:nth-of-type(2) .location-text{
 order: 1;
 }

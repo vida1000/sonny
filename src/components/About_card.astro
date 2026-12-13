@@ -1,0 +1,29 @@
+---
+const { image, title, text } = Astro.props
+---
+
+<article class="about-us_card">
+  <img class="about-us_img" src={image.src} alt={title} />
+  <div class="abou-us_text">
+    <h2>{title}</h2>
+    <p>{text}</p>
+  </div>
+</article>
+
+
+<style>
+
+.about-us_card{
+    display: grid;
+     gap: 20px;
+}
+
+@media (min-width: 800px){
+    .about-us_card{
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+}
+
+</style>
