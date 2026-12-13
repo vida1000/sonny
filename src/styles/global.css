@@ -84,13 +84,13 @@ li {
 /*knapper*/
 .button {
   display: inline-block;
-  padding: 0.8rem 1.5rem;
+  padding: 0.6rem 3rem;
   background: var(--blue);
   color: var(--darknavy);
   border: 3px solid var(--darknavy);
   font-family: "Barlow Condensed", sans-serif;
   font-weight: bold;
-  margin-bottom: 20px;
+  margin-block: 20px;
   font-size: 1rem;
 }
 .button:hover {
