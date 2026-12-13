@@ -17,7 +17,7 @@
 body {
   background: var(--primary);
   color: var(--darknavy);
-  font-family: "oso", sans-serif;
+  font-family: "Barlow Condensed", sans-serif;
   min-height: 100vh;
   line-height: 1.5;
 
