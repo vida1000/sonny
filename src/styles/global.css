@@ -82,9 +82,10 @@ li {
 }
 
 /*knapper*/
+
 .button {
   display: inline-block;
-  padding: 0.6rem 3rem;
+  padding: 0.4rem 1rem;
   background: var(--blue);
   color: var(--darknavy);
   border: 3px solid var(--darknavy);
@@ -92,6 +93,7 @@ li {
   font-weight: bold;
   margin-block: 20px;
   font-size: 1.1rem;
+  font-size: 0.8rem;
 }
 .button:hover {
   transform: scale(1.1);
@@ -132,5 +134,17 @@ li {
     margin-bottom: 1rem;
     font-weight: 400;
     font-size: 20px;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.6rem 3rem;
+    background: var(--blue);
+    color: var(--darknavy);
+    border: 3px solid var(--darknavy);
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: bold;
+    margin-block: 20px;
+    font-size: 1rem;
   }
 }
