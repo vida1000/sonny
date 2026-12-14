@@ -15,9 +15,22 @@
   object-fit: cover;
 }
 
+.indexlocations {
+  margin-bottom: 6rem;
+}
+
 .locations_grid {
   display: flex;
   flex-direction: column;
+}
+
+/* rykker go to location cta til højre*/
+.golocation_cta {
+  display: block;
+  text-align: right;
+  font-weight: 500;
+  font-size: 1.4rem;
+  text-decoration: none;
 }
 
 .link_wrapper {
@@ -25,7 +38,18 @@
   flex-wrap: wrap;
   gap: 30px;
   margin-bottom: 20px;
+  font-weight: 500;
+  font-size: 1.4rem;
 }
+
+.link_wrapper a {
+  text-decoration: none;
+}
+
+/* .link_wrapper a:hover,
+.golocation_cta:hover {
+  border-bottom: 1px solid var(--darknavy);
+} */ /*virker ikke på locationcta når jeg har sat display til block på location cta.....*/
 
 /* animationer på galleriet med keyframes*/
 

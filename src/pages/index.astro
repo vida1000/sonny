@@ -22,45 +22,48 @@ import img12 from "../assets/sonny_img/forside_grid11.png";
 ---
 
 <Layout>
+<section>
   <button class="button">BOOKING</button>
   <!-- hero sektion video -->
   <!-- <video class="herovideo" autoplay loop playsinline>
     <source src="/herovideo.mov" type="video/mp4" />
   </video> -->
+  </section>
 
-  <h1>LOCATIONS</h1>
+<section class="indexlocations">
+  <h2>LOCATIONS</h2>
 
-<p>Your Sonny spot is closer than you think. Explore all three locations, find the one nearest you and come by for a visit.</p>
+  <p>Your Sonny spot is closer than you think. Explore all three locations, find the one nearest you and come by for a visit.</p>
 
   <!-- lokationcards -->
   <div class="locations_grid">
-    <Location image={location1} title="KØBENHAVN K" address="Rådhusstræde 5" />
+      <Location image={location1} title="KØBENHAVN K" address="Rådhusstræde 5" />
 
-    <Location image={location2} title="FREDERIKSBERG C" address="Frederiksberg Allé 12" />
+      <Location image={location2} title="FREDERIKSBERG C" address="Frederiksberg Allé 12" />
 
-    <Location image={location3} title="ØSTERBRO" address="Østerbrogade 56" />
+      <Location image={location3} title="ØSTERBRO" address="Østerbrogade 56" />
+    </div>
+    <a class="golocation_cta" href="/locations">GO TO LOCATIONS → </a>
+ </section>
+
+ <section>
+  <h2>HUNGRY FOR MORE?</h2>
+  <p>A little look into our everyday life at Sonny. Browse through our gallery and get to know us a little better.</p>
+  <div class="link_wrapper">
+    <a href="/about">MEET SONNY → </a>
+    <a href="/merch">SONNY MERCH → </a>
+    <a href="/menu">SEE MENU → </a>
   </div>
-   <a href="/locations">GO TO LOCATIONS → </a>
- 
-
-  <h1>HUNGRY FOR MORE?</h1>
-<p>A little look into our everyday life at Sonny. Browse through our gallery and get to know us a little better.</p>
-<div class="link_wrapper">
-<a href="/about">MEET SONNY → </a>
-<a href="/merch">SONNY MERCH → </a>
-<a href="/menu">SEE MENU → </a>
-</div>
 
   <!-- billedgalleri -->
 
   <!-- figure og figcaption fortæller søgemaskinen at billede og tekst hører sammen -->
-<section class="gallery">
+<div class="gallery">
    
   <div class="img1">
     <img class="img1" src={img1.src} alt="plated toast" />
     <p>Sonny Croque</p>
   </div>
-  
 
   <div class="img2">
     <img class="img2" src={img2.src} alt="frederiksberg interior" />
@@ -116,6 +119,7 @@ import img12 from "../assets/sonny_img/forside_grid11.png";
     <img class="img12" src={img12.src} alt="østerbro inside">
     <p>Inside area of Østerbro</p>
   </div>
+</div>
 
 </section>
 </Layout>
