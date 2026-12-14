@@ -3,20 +3,22 @@ import Layout from "../layout/Layout.astro";
 import "../styles/index.css";
 import Location from "../components/Location.astro";
 
-import location1 from "../assets/sonny_img/frb_front.png";
+import location1 from "../assets/sonny_img/indre_front.png";
 import location2 from "../assets/sonny_img/frb_front.png";
-import location3 from "../assets/sonny_img/oesterbro_front.png";
+import location3 from "../assets/sonny_img/oebro_front.png";
 
 import img1 from "../assets/sonny_img/forside_grid1.png";
 import img2 from "../assets/sonny_img/forside_grid2.png";
 import img3 from "../assets/sonny_img/forside_grid3.png";
 import img4 from "../assets/sonny_img/forside_grid4.png";
-import img5 from "../assets/sonny_img/forside_grid5.png";
+import img5 from "../assets/sonny_img/merch_placeholder.png";
 import img6 from "../assets/sonny_img/forside_grid6.png";
 import img7 from "../assets/sonny_img/forside_grid7.png";
 import img8 from "../assets/sonny_img/forside_grid8.png";
 import img9 from "../assets/sonny_img/forside_grid9.png";
 import img10 from "../assets/sonny_img/forside_grid10.png";
+import img11 from "../assets/sonny_img/merch_totebag.png";
+import img12 from "../assets/sonny_img/forside_grid11.png";
 ---
 
 <Layout>
@@ -27,6 +29,9 @@ import img10 from "../assets/sonny_img/forside_grid10.png";
   </video> -->
 
   <h1>LOCATIONS</h1>
+
+<p>Your Sonny spot is closer than you think. Explore all three locations, find the one nearest you and come by for a visit.</p>
+
   <!-- lokationcards -->
   <div class="locations_grid">
     <Location image={location1} title="KØBENHAVN K" address="Rådhusstræde 5" />
@@ -35,19 +40,80 @@ import img10 from "../assets/sonny_img/forside_grid10.png";
 
     <Location image={location3} title="ØSTERBRO" address="Østerbrogade 56" />
   </div>
-  <a href="locations.astro">GO TO LOCATIONS → </a>
+  <a href="/locations">GO TO LOCATIONS → </a>
+
+  <h1>HUNGRY FOR MORE?</h1>
+<p>A little look into our everyday life at Sonny. Browse through our gallery and get to know us a little better.</p>
+ <a href="/about">MEET SONNY → </a>
+  <a href="/merch">SEE OUR GOODS → </a>
+   <a href="/menu">SEE MENU → </a>
+
 
   <!-- billedgalleri -->
+
+  <!-- figure og figcaption fortæller søgemaskinen at billede og tekst hører sammen -->
   <div class="gallery">
+   
+  <div class="img1">
     <img class="img1" src={img1.src} alt="plated toast" />
+    <p>Sonny Croque</p>
+</div>
+  
+
+<div class="img2">
     <img class="img2" src={img2.src} alt="frederiksberg interior" />
+    <p>Inside at Frederiksberg location</p>
+</div>
+   
+  <div class="img3">
     <img class="img3" src={img3.src} alt="østerbro outside" />
-    <img class="img4" src={img4.src} alt="man making coffee" />
-    <img class="img5" src={img5.src} alt="sonny sign" />
-    <img class="img6" src={img6.src} alt="green juice" />
-    <img class="img7" src={img7.src} alt="table at frederiksberg location" />
-    <img class="img8" src={img8.src} alt="plated food" />
-    <img class="img9" src={img9.src} alt="visitors at østerbrogade" />
-    <img class="img10" src={img10.src} alt="interior lamp frederiksberg" />
+    <p>Outside area at Østerbro</p>
+  </div>
+   
+  <div class="img4">
+     <img class="img4" src={img4.src} alt="green juice" />
+     <p>The green Sonny juice</p>
+</div>
+
+<div class="img5">
+    <img class="img5" src={img5.src} alt="coffee cup" />
+    <p>Sonny cup x La Cabra. Buy in our stores</p>
+</div>
+   
+<div class="img6">
+    <img class="img6" src={img6.src} alt="man making coffee" />
+    <p>Coffee Collaboration with La Cabra</p>
+</div>
+  
+<div class="img7">
+    <img class="img7" src={img7.src} alt="interior frb" />
+    <p>The interior</p>
+</div>
+  
+<div class="img8">
+    <img class="img8" src={img8.src} alt="frittata" />
+    <p>Green Frittata</p>
+</div>
+
+<div class="img9">
+    <img class="img9" src={img9.src} alt="outsite indre" />
+    <p>Outside of Rådhusstræde</p>
+ </div>
+   
+<div class="img10">
+    <img class="img10" src={img10.src} alt="art" />
+    <p>Art by a friend of the house</p>
+</div>
+
+  <div class="img11">
+    <img class="img11" src={img11.src} alt="totebag" />
+    <p>Sonny totebag. Buy in our stores</p>
+   </div>
+
+<div class="img12">
+    <img class="img12" src={img12.src} alt="østerbro inside">
+    <p>Inside area of Østerbro</p>
+ </div>
+
   </div>
 </Layout>
