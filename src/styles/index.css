@@ -1,8 +1,8 @@
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  padding: 20px;
+  gap: 40px;
+  margin-bottom: 30px;
 }
 
 .gallery figure {
@@ -18,6 +18,13 @@
 .locations_grid {
   display: flex;
   flex-direction: column;
+}
+
+.link_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 20px;
 }
 
 /* grid-column bestemmer, hvilken kolonne et element skal placeres i - grid-column: 1 betyder, at billedet placeres i første kolonne. */
@@ -43,13 +50,14 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
-    max-width: 800px;
+    max-width: auto;
     margin: auto;
   }
 
   .gallery img {
     width: 100%;
     height: auto;
+    aspect-ratio: 2/3;
   }
 
   .img1 {
