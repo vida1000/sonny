@@ -47,11 +47,19 @@ const pathname = Astro.url.pathname;
   </div>
 </header>
 <style>
-  .site-header{ 
-  position: sticky;
-  top: 0
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+  .logo img {
+    width: 80px;
+    height: auto;
   }
 
+  .instagram img {
+    width: 8%;
+    display: block;
+  }
   @media (min-width: 800px) {
     .site-header {
       background-color: var(--primary);
@@ -73,10 +81,10 @@ const pathname = Astro.url.pathname;
       width: 100%;
     }
 
-    .logo img {
-      width: 60px;
+    /* .logo img {
+      width: 70px;
       height: auto;
-    }
+    } */
 
     .instagram img {
       width: 70%;
@@ -86,6 +94,5 @@ const pathname = Astro.url.pathname;
     .nav-grid a {
       text-decoration: none;
     }
-  
   }
 </style>

@@ -8,32 +8,52 @@
     </div>
     <div class="location">
       <h3>Rådhusstræde 5</h3>
-      <p>Monday-Friday: 7.30-17.00</p>
-      <p>Saturday & Sunday: 8.30-17.00</p>
+      <p>
+        Monday-Friday: 7.30-17.00 <br /> Saturday & Sunday: 8.30-17.00
+      </p>
       <p>Kitchen closes at 15.30 every day</p>
     </div>
     <div class="location">
       <h3>Frederiksberg Allé 12</h3>
-      <p>Monday-Friday: 8.00-18.00</p>
-      <p>Saturday: 8.30-18.00</p>
-      <p>Sunday: 8.30-17.00</p>
+      <p>
+        Monday-Friday: 8.00-18.00 <br /> Saturday: 8.30-18.00 <br /> Sunday: 8.30-17.00
+      </p>
       <p>Kitchen closes at 15.00 every day</p>
     </div>
     <div class="location">
       <h3>Østerbrogade 56</h3>
-      <p>Monday-Friday: 7.30-18.00</p>
-      <p>Saturday & Sunday 8.30-18.00</p>
+      <p>
+        Monday-Friday: 7.30-18.00 <br /> Saturday & Sunday 8.30-18.00
+      </p>
       <p>Kitchen closes at 15.00 every day except weekends 15.30</p>
     </div>
   </div>
-  <div>
-    <div class="contact">
-      <h1>GET IN TOUCH</h1>
-      <p>Email: hello@sonnycph.dk</p>
-      <p>Work with us: job@sonnycph.dk</p>
-      <p>Phone Rådhusstræde 5 +45 33147272</p>
-      <p>Phone Frederiksberg Allé 12 +45 53891820</p>
-      <p>Phone Østerbrogade 56 +45 55625600</p>
+  <div class="contact">
+    <h1>GET IN TOUCH</h1>
+
+    <div class="contact-grid">
+      <div class="phone-column">
+        <p>
+          Phone Rådhusstræde 5 <br /> +45 33147272
+        </p>
+        <p>
+          Phone Frederiksberg Allé 12 <br /> +45 53891820
+        </p>
+        <p>
+          Phone Østerbrogade 56 <br /> +45 55625600
+        </p>
+      </div>
+
+      <div class="email-column">
+        <p>
+          Email: <br /> hello@sonnycph.dk
+        </p>
+        <p>
+          Work with us: <br /> job@sonnycph.dk
+        </p>
+      </div>
+
+      <div></div>
     </div>
   </div>
 </footer>
@@ -67,6 +87,22 @@
     .contact {
       display: grid;
       grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .phone-column,
+    .email-column {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    .contact-grid p {
+      margin: 0;
     }
   }
 </style>
