@@ -3,96 +3,185 @@ const pathname = Astro.url.pathname;
 ---
 
 <header class="site-header">
-  <div>
-    <nav class="site-nav" aria-label="Hovedmenu">
-      <ul class="nav-grid">
-        <li class="logo">
-          <a href="/">
-            <img src="/sonnyLOGO.svg" alt="Sonny logo" />
-          </a>
-        </li>
-        <li>
-          <a href="/locations" aria-current={pathname === "/locations" ? "page" : undefined}>
-            LOCATIONS
-          </a>
-        </li>
-        <li>
-          <a href="/menu" aria-current={pathname === "/menu" ? "page" : undefined}>
-            MENU
-          </a>
-        </li>
-        <li>
-          <a href="/merch" aria-current={pathname === "/merch" ? "page" : undefined}>
-            SONNY MERCH
-          </a>
-        </li>
-        <li>
-          <a href="/about" aria-current={pathname === "/about" ? "page" : undefined}>
-            MEET SONNY
-          </a>
-        </li>
-        <li class="button">
-          <a href="/booking" aria-current={pathname === "/booking" ? "page" : undefined}>
-            BOOKING
-          </a>
-        </li>
+  <nav class="site-nav" aria-label="Hovedmenu">
+    <a href="/" class="logo">
+      <img src="/sonnyLOGO.svg" alt="Sonny logo" />
+    </a>
 
-        <li class="instagram">
-          <a href="https://www.instagram.com/sonny.cph/" target="_blank" aria-label="Instagram">
-            <img src="/instagramLOGO.svg" alt="Instagram" />
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </div>
+    <button class="menu-toggle" aria-label="Åbn menu" aria-expanded="false">
+      ☰
+    </button>
+
+    <ul class="nav-grid">
+      <li>
+        <a href="/locations" aria-current={pathname === "/locations" ? "page" : undefined}>
+          LOCATIONS
+        </a>
+      </li>
+      <li>
+        <a href="/menu" aria-current={pathname === "/menu" ? "page" : undefined}>
+          MENU
+        </a>
+      </li>
+      <li>
+        <a href="/merch" aria-current={pathname === "/merch" ? "page" : undefined}>
+          SONNY MERCH
+        </a>
+      </li>
+      <li>
+        <a href="/about" aria-current={pathname === "/about" ? "page" : undefined}>
+          MEET SONNY
+        </a>
+      </li>
+      <li>
+        <a class="button" href="/booking" aria-current={pathname === "/booking" ? "page" : undefined}>
+          BOOKING
+        </a>
+      </li>
+      <li class="instagram">
+        <a href="https://www.instagram.com/sonny.cph/" target="_blank">
+          <img src="/instagramLOGO.svg" alt="Instagram" />
+        </a>
+      </li>
+    </ul>
+  </nav>
 </header>
+
+<script>
+  const toggle = document.querySelector(".menu-toggle");
+  const menu = document.querySelector(".nav-grid");
+
+  toggle?.addEventListener("click", () => {
+    menu?.classList.toggle("active");
+
+    const isOpen = menu?.classList.contains("active");
+
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.textContent = isOpen ? "✕" : "☰";
+  });
+</script>
+
 <style>
+  /* MOBILE FIRST */
+
   .site-header {
     position: sticky;
     top: 0;
+    z-index: 100;
+    background-color: var(--primary);
+    padding: 10px 20px;
   }
+
+  .site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
   .logo img {
     width: 80px;
     height: auto;
   }
 
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+  }
+
+  .nav-grid {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    padding: 30px 0;
+    margin: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--primary);
+  }
+
+  .nav-grid.active {
+    display: flex;
+  }
+
+  .nav-grid a {
+    text-decoration: none;
+    color: var(--darknavy);
+    display: inline-block;
+    position: relative;
+    padding: 10px;
+    border: 1px solid transparent;
+  }
+
+  /* HOVER - STREG UNDER TEKSTEN */
+
+  .nav-grid li:not(.instagram) a:not(.button):hover::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    width: calc(100% - 20px);
+    height: 1px;
+    background-color: var(--darknavy);
+  }
+
+  /* BOOKING - NORMAL */
+  .nav-grid a.button {
+    padding: 5px 40px;
+    background-color: var(--blue);
+    color: var(--darknavy);
+    border: 3px solid var(--darknavy);
+    text-decoration: none;
+    transition: 0.2s ease;
+  }
+
+  /* BOOKING - HOVER */
+  .nav-grid a.button:hover {
+    background-color: var(--darknavy);
+    color: var(--blue);
+  }
+
+  /* AKTIV SIDE - BOKS */
+
+  .nav-grid a[aria-current="page"] {
+    border: 1px solid var(--darknavy);
+  }
+
   .instagram img {
-    width: 8%;
+    width: 35px;
     display: block;
   }
+
+  /* DESKTOP */
+
   @media (min-width: 800px) {
     .site-header {
-      background-color: var(--primary);
       padding: 10px 24px;
     }
 
-    .site-nav {
-      width: 100%;
+    .menu-toggle {
+      display: none;
     }
 
     .nav-grid {
       display: grid;
-      grid-template-columns: 1fr repeat(4, auto) auto auto;
+      grid-template-columns: repeat(4, auto) auto auto;
       align-items: center;
       gap: 25px;
-      list-style: none;
+      position: static;
+      width: auto;
       padding: 0;
-      margin: 0;
-      width: 100%;
+      background: none;
     }
-
-    /* .logo img {
-      width: 70px;
-      height: auto;
-    } */
 
     .instagram img {
-      width: 70%;
-      display: block;
-    }
-
-    .nav-grid a {
-      text-decoration: none;
+      width: 35px;
     }
   }
 </style>
