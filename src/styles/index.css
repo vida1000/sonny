@@ -5,15 +5,40 @@
   padding: 20px;
 }
 
+.gallery figure {
+  margin: 0;
+}
+
 .gallery img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+.locations_grid {
+  display: flex;
+  flex-direction: column;
+}
+
 /* grid-column bestemmer, hvilken kolonne et element skal placeres i - grid-column: 1 betyder, at billedet placeres i første kolonne. */
 
 @media (min-width: 800px) {
+  .locations_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-inline: auto;
+  }
+  .card-text h2 {
+    margin-top: 1rem;
+    margin: 0;
+  }
+
+  .card-text p {
+    padding-bottom: 2rem;
+    margin: 5px 0 0;
+  }
+
   .gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -56,5 +81,11 @@
   }
   .img10 {
     grid-column: 2;
+  }
+  .img11 {
+    grid-column: 2;
+  }
+  .img12 {
+    grid-column: 3;
   }
 }
