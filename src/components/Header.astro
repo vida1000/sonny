@@ -1,5 +1,6 @@
 ---
 const pathname = Astro.url.pathname;
+import instagramLogo from "../assets/sonny_img/instagramLOGO.svg";
 ---
 
 <header class="site-header">
@@ -39,8 +40,8 @@ const pathname = Astro.url.pathname;
         </a>
       </li>
       <li class="instagram">
-        <a href="https://www.instagram.com/sonny.cph/" target="_blank">
-          <img src="../sonny_img/instagramLOGO.svg" alt="Instagram" />
+        <a href="https://www.instagram.com/sonny.cph/" target="_blank" rel="noopener noreferrer">
+          <img src={instagramLogo.src} alt="Instagram" />
         </a>
       </li>
     </ul>
