@@ -11,6 +11,9 @@ const { image, title, text } = Astro.props
 </article>
 
 
+
+
+
 <style>
 
 .about-us_card {
@@ -18,14 +21,13 @@ const { image, title, text } = Astro.props
 }
 
 .about-us_img{
-    width: 90%;
+    width: 100%;
 }
 
 .about-us_text {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 1rem;
 }
 
 .about-us_text h2{
@@ -39,30 +41,25 @@ grid-template-columns: 1fr 1fr;
 grid-template-rows: 1fr;
 }
 
-.about-us_img { 
-    width: 100%;
-}
-
+/* tekst til højre på række 2 og 4 */
 .about-us_text {
     grid-column: 2;
     grid-row: 1;
+    padding-left: 3rem;
+}
+
+/* Billede til venstre på række 2 og 4 */
+.about-us_card:nth-child(even) .about-us_img {
+grid-column: 1;
 }
 
 /* Billede til højre på række 1 og 3 */
 .about-us_card:nth-child(odd) .about-us_img {
 grid-column: 2;
 }
+/* tekst til venstre på række 1 og 3 */
 .about-us_card:nth-child(odd) .about-us_text {
 grid-column: 1;
-}
-
-
-/* Billede til venstre på række 2 og 4 */
-.about-us_card:nth-child(even) .about-us_img {
-grid-column: 1;
-}
-.about-us_card:nth-child(even) .about-us_text {
-grid-column: 2;
 }
 }
 
