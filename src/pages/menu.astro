@@ -37,15 +37,16 @@ const menuData = Array.isArray(data) ? data : [];
     <section class="filter-section">
       <img src={Menuhero.src} alt="Sonny menu" />
 
-<!-- Knapper til de tre lokationer -->
+        <!-- Knapper til de tre lokationer -->
+    <div class="location-allbuttons">
         {menuData.map((menu: any) => (
-
         <button
             class="location-button"
             data-location-id={menu.id}>
             {menu.location}
         </button>
       ))}
+    </div>
     </section>
 
 <!-- Viser menukortene -->
@@ -63,7 +64,9 @@ const menuData = Array.isArray(data) ? data : [];
       ))}
     </section>
 </main>
-  
+ 
+
+
   <script>
     const buttons = document.querySelectorAll<HTMLButtonElement>(
       ".location-button"
@@ -85,5 +88,47 @@ const menuData = Array.isArray(data) ? data : [];
   </script>
 
 
+  <style>
+
+.filter-section {
+  position: relative;
+}
+
+.filter-section img {
+  width: 100%;
+  display: block;
+}
+
+.location-allbuttons {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8rem;
+  white-space: nowrap;
+}
+
+.location-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.location-button:hover {
+  text-decoration: underline;
+}
+
+
+
+
+
+  </style>
 </Layout>
+
+
 
