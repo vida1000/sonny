@@ -17,7 +17,7 @@
 body {
   background: var(--primary);
   color: var(--darknavy);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Sofia Sans Condensed", sans-serif;
   min-height: 100vh;
   line-height: 1.5;
   overflow-x: clip; /**** klipper alt indhold der går ud over skærmens bredde ***/
@@ -90,7 +90,7 @@ li {
   background: var(--blue);
   color: var(--darknavy);
   border: 3px solid var(--darknavy);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Sofia Sans Condensed", sans-serif;
   font-weight: bold;
   margin-block: 20px;
   font-size: 0.8rem;
