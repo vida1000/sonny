@@ -1,46 +1,74 @@
-
 ---
-import Layout from "../layout/Layout.astro";
-
-const apiurl = "https://zcxgtpjqvlckbgfjvzri.supabase.co/rest/v1/";
-const menustableName = "Locationmenus";
-
-const key = "sb_publishable_ApErz6KNV2fnAn_umgxm4g_eFfiVuf4";
-
-const options = {
-  headers: {
-    apikey: key,
-  },
-};
-
-
- const response = await fetch(apiurl + LocationmenustableName + "?select=*&order=sort", options);
-
-const data = await response.json();
-const menuData = Array.isArray(data) ? data : [];
-
-
-
-const Locationmenus = Astro.params.id;
+const { data } = Astro.props;
 ---
-<Layout/>
-<main>
-  {menuData.map((menu: any) => (
-  <section class="menu-section">
-    <h2>{menu.menulocation}</h2>
-    <p>{menu.opening}</p>
-    <p>{menu.allergies}</p>
 
-    <img src={menu.image_breakfast} alt="Breakfast menu" />
-    <img src={menu.image_lunch} alt="Lunch menu" />
-    <img src={menu.image_drinks} alt="Drinks menu" />
-  </section>
-))}
-</main>
+<section class="menu-section">
+  <h1>{data.menulocation}</h1>
+  <p>{data.opening}</p>
+  <p>{data.allergies}</p>
+</section>
 
-<script src="https://zcxgtpjqvlckbgfjvzri.supabase.co/rest/v1/"/>
+<section class="menu-images">
+  <img src={data.image_breakfast} alt="Breakfast menu" />
+  <img src={data.image_lunch} alt="Lunch menu" />
+  <img src={data.image_drinks} alt="Drinks menu" />
+</section>
 
 <style>
+
+  .menu-images {
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    width: 80%;
+    gap: 20px;
+  }
+
+   .menu-images {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 20px;
+  margin: 0 auto; 
+}
+
+ @media (min-width: 800px) {
+
+  .menu-images {
+    width: 80%;
+  }
+ .menu-images {
+
+  width: 70%;
+}
+ }
+
+</style>
+
+
+
+
+<!-- ---
+const {data} = Astro.props;
+---
+
+<section class="menu-section">
+    <h1>{data.menulocation}</h1>
+    <p>{data.opening}</p>
+    <p>{data.allergies}</p>
+</section>
+
+<section>
+  <img src="data.image_breakfast" alt="menucard breakfast">
+  <img src="data.image_lunch" alt="menucard lunch">
+  <img src="data.image_drinks" alt="menucard drinks">
+</section>
+
+
+
+
+<style>
+
   .menus {
     display: grid;
     gap: 20px;
@@ -50,5 +78,5 @@ const Locationmenus = Astro.params.id;
     width: 100%;
     height: auto;
   }
-</style>
 
+</style> -->
