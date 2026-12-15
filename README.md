@@ -1,16 +1,37 @@
-# Teknisk dokumentation – [Projektets navn]
+# Teknisk dokumentation – [Sonny]
 
 ## Om projektet
 
-Dette projekt er lavet som en del af Tema 8.
-Vi har lavet et dynamisk website med HTML, CSS og JavaScript, hvor indholdet bliver hentet fra et Rest API.
+Dette eksamensprojekt har vi til formål, at udvikle et redesign af Sonnys eksisterende hjemmeside med fokus på at forbedre den digitale brugeroplevelse. Projektet er foretaget i Astro, hvor vi har arbejdet med Supabase som datakilde, hvor vi har hentet og håndteret dynamisk indhold via et API.
 
-Sitet består af flere sider, hvor brugeren kan:
+## Hjemmesidens opbygning
 
-- se en liste med indhold
-- klikke sig videre til en detaljeside
-- bruge filtrering
-- udfylde en formular
+Hjemmesiden er opbygget af seks primære sider, som tilsammen har formål at præsentere Sonnys brand hvor brugeren kan nemt kan navigere rundt mellem de forskellige sider og funktioner.
+
+## Index:
+
+Præsenterer Sonny gennem visuelt indhold. Indeholder en bookingknap, som leder brugeren videre til booking. Fungerer som hjemmesidens primære navigationspunkt via links til de øvrige sider.
+
+## Locations:
+
+Præsenterer Sonnys 3 forskellige lokationer med praktiske oplysninger.
+Indeholder bookingmulighed for hver af de 3 lokationer. Giver dermed adgang til de respektive menukort via hver deres links.
+
+## Menu:
+
+Brugeren kan udforske de forskellige menukort. Indeholder en filtereringsfunktion, hvor brugeren kan sortere menukortene efter deres ønskede lokation. Vores menuindhold hentes dynamisk ned fra Supabase via et API.
+
+## Sonny Merch:
+
+Præsenterer udvalget af produkter, som kan købes på Sonnys 3 lokationer. Der ses produkttbilleder og tilhørende priser. Er med til at give brugeren et samlet overblik hvilket udvalg der er mulighed for at købe.
+
+## Meet Sonny:
+
+Præsenterer Sonnys brand af en kombination af tekst og billeder. Det er med til at give brugeren et indblik i Sonnys værdier og deres visuelle identitet.
+
+# Booking:
+
+Den direkte adgang til Sonnys bookingsystem af deres 3 lokationer.
 
 ## Links
 
@@ -23,32 +44,41 @@ Sitet består af flere sider, hvor brugeren kan:
 
 ## Projektstruktur
 
-Projektet er opdelt i HTML, CSS og JavaScript-filer.
+Vores projekt er udviklet i Astro, hvor vores hjemmeside er struktur er inddelt i forskellige mapper og komponenter. Det gøres for at skabe en overskuelig og vedligeholdelsesvenlig kodebase.
 
-```
-project/
-├── index.html
-├── recipelist.html
-├── recipedetails.html
-├── form.html
-├── css/
-│   └── style.css
-├── js/
-│   ├── index.js
-│   ├── recipelist.js
-│   ├── recipedetails.js
-│   └── form.js
-└── README.md
-```
+## Pages:
+
+Indeholder de individuelle sider, samtidig med den håndterer navigationen mellem dem.
+
+## Components:
+
+Indeholder vores genanvendelige komponenter, som vi bruger i for eksempel footer, header, knapper osv.
+
+## Layouts:
+
+Indeholder den overordnede sidestruktur, som genbruges på tværs af vores sider.
+
+## Styles:
+
+Indeholder vores CSS-filer, som håndterer det visuelle udtryk på hjemmeside, samt det responsive design.
 
 ### Filbeskrivelser
 
-- **index.html** – forsiden
-- **recipelist.html** – viser en liste med data fra API'et
-- **recipedetails.html** – viser detaljer om en valgt opskrift
-- **form.html** – indeholder formularen
-- **style.css** – styrer designet
-- **JavaScript-filer** – styrer det dynamiske indhold på de forskellige sider
+Vores projekt er struktueret i forskellige mapper og filer gennem Astro, for at skabe organisering af indhold og funktionalitet.
+
+- src/pages/: Indeholder de forskellige sider, herunder vores forside, lokationer, menu, merch, meet og booking.
+
+- src/components/: Indeholder de genanvendelige komponenter, som bruges på tværs af siderne
+
+- src/layout/: Indeholder vores overordnede layout, som definerer den fælles struktur.
+
+- src/styles/: Indeholder vores CSS-filer, der styrer hjemmesidens styling
+
+- public/: Indeholder de statiske filer som vores billeder og ikoner
+
+- astro.config.mjs: Indeholder konfigurationen af vores Astro-projekt.
+
+- package.json: Indeholder projektets dependencies og scripts til blandt andet opstarten af udviklingsserveren.
 
 ---
 
@@ -90,7 +120,7 @@ Denne fil bruges til at sikre, at brugeren udfylder formularen korrekt. Det gør
 
 ## Navngivning
 
-Vi har navngivet vores filer, variabler og funktioner så de så tydeligt som muligt er selvforklarende.
+Vi har lagt vægt på en struktureret navngivning af projektets filer og mapper for overskueligheden. Det har gjort det lettere at identificere filernes funktioner og navigere mellem projektets dele.
 
 ### Eksempler på variabler
 
@@ -115,8 +145,7 @@ Vi har brugt camelCase i JavaScript, fordi det gør koden mere ensartet og lette
 
 ## Kommentarer i koden
 
-Vi har kommenteret de steder i koden, hvor det giver mening.
-Fx ved funktioner, fetch-kald og steder hvor der sker DOM-manipulation.
+Vi har anvendt kommentarer i koden som en form for vejledning, der gør det lettere at forstå kodens opbygning.
 
 **Eksempel:**
 
@@ -135,31 +164,24 @@ Vi har prøvet ikke at skrive kommentarer til helt åbenlyse ting, men kun dér 
 
 ## Data og JSON-struktur
 
-Vi henter data fra et API i JSON-format.
+Vi henter data fra et API i JSON-format gennem Supabase.
 
-**Et objekt kan fx se sådan ud:**
+Her har vi et eksempel på vores objekt:
 
 ```json
-{
-  "id": 1,
-  "title": "Opskriftsnavn",
-  "description": "Kort beskrivelse",
-  "category": "dessert",
-  "cookTime": 45,
-  "servings": 4,
-  "thumbnail": "billede.jpg"
-}
+{}
 ```
 
-### Felter vi bruger
+### Felter vi benytter
 
-- **id** – bruges til at sende brugeren videre til detaljesiden
-- **title** – opskriftsnavn
-- **description** – beskrivelse af opskriften
-- **category** – opskriftkategori (fx dessert, hovedret, forret)
-- **cookTime** – tilberedningstid i minutter
-- **servings** – antal portioner
-- **thumbnail** – opskriftsbillede
+- **id** – 1, 2 eller 3
+- **location** – Lokation
+- **menulocation** – Menu for lokation
+- **opening** – Åbningstider
+- **allergies** – Allergier
+- **image_breakfast** – Billede af menu
+- **image_lunch** – Billede af menu
+- **image_drinks** – Billede af menu
 
 ---
 
@@ -206,14 +228,11 @@ Det gjorde det nemmere at holde styr på, hvem der lavede hvad.
 
 ## Bæredygtighed
 
-Vi har tænkt bæredygtighed ind i projektet ved at holde page weight under 250 kb samt en enkel informationasarkitektur.
+I udviklingen af vores hjemmeside har vi haft fokus på digital bæredygtighed gennem en struktureret kodeopbygning.
 
-**Tiltag:**
-
-- Ingen videoer
-- Ingen tunge frameworks
-- Genbruge af kode
-- Optimerede billeder
+- Genbrug af komponenter i Astro
+- Optimering af billeder
+- En overskuelig kodebase
 
 ---
 
@@ -243,7 +262,6 @@ Hvis vi skulle arbejde videre med projektet, kunne vi forbedre det ved at tilfø
 
 ## Gruppemedlemmer
 
-- Steen I. Sko
-- Peter Pedal
-- Karsten Lange Løgstrup
-- Pia Planlægger
+- Vilma Baltzer Danielsen
+- Emma Lejel
+- Karla Nodin Friis Jensen
