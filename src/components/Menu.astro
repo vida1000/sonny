@@ -1,0 +1,54 @@
+
+---
+import Layout from "../layout/Layout.astro";
+
+const apiurl = "https://zcxgtpjqvlckbgfjvzri.supabase.co/rest/v1/";
+const menustableName = "Locationmenus";
+
+const key = "sb_publishable_ApErz6KNV2fnAn_umgxm4g_eFfiVuf4";
+
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+
+ const response = await fetch(apiurl + LocationmenustableName + "?select=*&order=sort", options);
+
+const data = await response.json();
+const menuData = Array.isArray(data) ? data : [];
+
+
+
+const Locationmenus = Astro.params.id;
+---
+<Layout/>
+<main>
+  {menuData.map((menu: any) => (
+  <section class="menu-section">
+    <h2>{menu.menulocation}</h2>
+    <p>{menu.opening}</p>
+    <p>{menu.allergies}</p>
+
+    <img src={menu.image_breakfast} alt="Breakfast menu" />
+    <img src={menu.image_lunch} alt="Lunch menu" />
+    <img src={menu.image_drinks} alt="Drinks menu" />
+  </section>
+))}
+</main>
+
+<script src="https://zcxgtpjqvlckbgfjvzri.supabase.co/rest/v1/"/>
+
+<style>
+  .menus {
+    display: grid;
+    gap: 20px;
+  }
+  .menus img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
+
