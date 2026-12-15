@@ -1,5 +1,89 @@
 ---
+// import Menu from "../components/Menu.astro";
+import Layout from "../layout/Layout.astro";
+import Menuhero from "../assets/sonny_img/menucard_hero.jpeg"
 import Menu from "../components/Menu.astro";
+
+/* fetch data fra supabase */
+const apiurl = "https://zcxgtpjqvlckbgfjvzri.supabase.co/rest/v1/";
+const menustableName = "Locationmenus";
+
+// Gemmer vores Supabase publishable key, som bruges til at få adgang til API'et.
+const key = "sb_publishable_ApErz6KNV2fnAn_umgxm4g_eFfiVuf4";
+
+// Opretter options til vores fetch-request.
+const options = {
+  headers: {
+// Sender vores API-nøgle med, så Supabase kan identificere projektet.
+    apikey: key,
+  },
+};
+
+/* Fetch henter alle tre lokationer */
+const response = await fetch(
+  apiurl + menustableName + "?select=*&order=id",
+  options
+);
+
+// Konverterer svaret fra Supabase til JSON.
+const data = await response.json();
+
+// Sikrer, at data er et array. Ellers bruges en tom liste.
+const menuData = Array.isArray(data) ? data : [];
 ---
 
-<Menu />
+<Layout>
+<main>
+    <section class="filter-section">
+      <img src={Menuhero.src} alt="Sonny menu" />
+
+<!-- Knapper til de tre lokationer -->
+        {menuData.map((menu: any) => (
+
+        <button
+            class="location-button"
+            data-location-id={menu.id}>
+            {menu.location}
+        </button>
+      ))}
+    </section>
+
+<!-- Viser menukortene -->
+<!-- 
+- menu er informationerne om den enkelte lokation.
+- index er nummeret på lokationens placering i listen. Den første har index 0, den næste 1 osv.
+- index > 0 betyder, at alle menukort efter det første skjules. 
+- data-menu-id Gemmer lokationens id på dens menukort, så JavaScript kan finde det rigtige menukort senere.
+-->
+    <section>
+      {menuData.map((menu: any, index: number) => (
+        <div data-menu-id={menu.id} hidden={index !== 0}>
+          <Menu data={menu} />
+        </div>
+      ))}
+    </section>
+</main>
+  
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>(
+      ".location-button"
+    );
+
+    const menus = document.querySelectorAll<HTMLElement>(
+      "[data-menu-id]"
+    );
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedId = button.dataset.locationId;
+
+        menus.forEach((menu) => {
+          menu.hidden = menu.dataset.menuId !== selectedId;
+        });
+      });
+    });
+  </script>
+
+
+</Layout>
+
