@@ -22,8 +22,7 @@ const options = {
 /* Fetch henter alle tre lokationer */
 const response = await fetch(
   apiurl + menustableName + "?select=*&order=id",
-  options
-);
+  options);
 
 // Konverterer svaret fra Supabase til JSON.
 const data = await response.json();
@@ -33,37 +32,43 @@ const menuData = Array.isArray(data) ? data : [];
 ---
 
 <Layout>
-<main>
-    <section class="filter-section">
-      <img src={Menuhero.src} alt="Sonny menu" />
+<section class="filter-section">
+<img src={Menuhero.src} alt="image of cinnamon buns" />
 
 <!-- Knapper til de tre lokationer -->
-        {menuData.map((menu: any) => (
+ <div class="location-allbuttons">
+     {menuData.map((menu: any) => {return (
+     <button
+        class="location-button"
+         data-location-id={menu.id}
+         >
+        {menu.location}
+    </button>
+    );
+    })}
+</div>
+</section>
 
-        <button
-            class="location-button"
-            data-location-id={menu.id}>
-            {menu.location}
-        </button>
-      ))}
-    </section>
 
 <!-- Viser menukortene -->
 <!-- 
-- menu er informationerne om den enkelte lokation.
-- index er nummeret på lokationens placering i listen. Den første har index 0, den næste 1 osv.
-- index > 0 betyder, at alle menukort efter det første skjules. 
-- data-menu-id Gemmer lokationens id på dens menukort, så JavaScript kan finde det rigtige menukort senere.
--->
-    <section>
-      {menuData.map((menu: any, index: number) => (
+menu er informationerne om den enkelte lokation.
+index er nummeret på lokationens placering i listen. Den første har index 0, den næste 1 osv.
+index > 0 betyder, at alle menukort efter det første skjules. 
+Data-menu-id Gemmer lokationens id på dens menukort, så JavaScript kan finde det rigtige menukort senere.
+    -->
+<section>
+    {menuData.map((menu: any, index: number) => {
+    return (
         <div data-menu-id={menu.id} hidden={index !== 0}>
-          <Menu data={menu} />
+            <Menu data={menu} />
         </div>
-      ))}
-    </section>
-</main>
-  
+        );
+         })}
+ </section>
+ 
+
+
   <script>
     const buttons = document.querySelectorAll<HTMLButtonElement>(
       ".location-button"
@@ -77,13 +82,103 @@ const menuData = Array.isArray(data) ? data : [];
       button.addEventListener("click", () => {
         const selectedId = button.dataset.locationId;
 
-        menus.forEach((menu) => {
-          menu.hidden = menu.dataset.menuId !== selectedId;
-        });
-      });
+    menus.forEach((menu) => {
+    menu.hidden = menu.dataset.menuId !== selectedId;
     });
+    
+    /* tilføjer markering, der viser, hvilket menukort der er aktivt*/
+    buttons.forEach((button) => {
+    button.classList.remove("active");
+     });
+
+    button.classList.add("active");
+      });
+
+    });
+
+    /* gør så første lokation er markeret fra start. */
+    buttons[0]?.classList.add("active");
   </script>
 
 
+
+
+
+  <style>
+
+.filter-section {
+  position: relative;
+  width: 100%;
+}
+
+.filter-section img {
+width: 100vw;
+margin-left: calc(50% - 50vw);
+height: 200px;
+object-fit: cover;
+object-position: center bottom;
+display: block;
+  
+}
+
+.location-allbuttons {
+display: flex;
+flex-direction: column;
+position: absolute;
+bottom: 20%;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+gap: 1rem;
+white-space: nowrap;
+}
+
+.location-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+ .location-button.active {
+  text-decoration: underline;
+}
+
+ @media (min-width: 800px) {
+
+.location-allbuttons {
+  flex-direction: row ;
+  transform: translateX(-50%);
+  gap: 10rem;
+}
+
+.location-button {
+font-size: clamp(1.2rem, 2vw, 2rem);
+font-weight: 600;
+
+ }
+
+.location-button:hover {
+  text-decoration: underline;
+}
+
+
+.filter-section img {
+max-width: none;
+height: 400px; 
+}
+}
+
+
+
+
+
+  </style>
 </Layout>
+
+
 

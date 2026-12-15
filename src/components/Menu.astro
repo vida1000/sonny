@@ -4,11 +4,11 @@ const { data } = Astro.props;
 
 <section class="menu-section">
   <h1>{data.menulocation}</h1>
-  <p>{data.opening}</p>
+  <p class="opening-hours">{data.opening}</p>
   <p>{data.allergies}</p>
 </section>
 
-<section class="menu-images">
+<section class="menucards-img">
   <img src={data.image_breakfast} alt="Breakfast menu" />
   <img src={data.image_lunch} alt="Lunch menu" />
   <img src={data.image_drinks} alt="Drinks menu" />
@@ -16,31 +16,52 @@ const { data } = Astro.props;
 
 <style>
 
-  .menu-images {
-    display: flex;
-    flex-direction: column;
-    justify-items: center;
-    width: 80%;
-    gap: 20px;
-  }
+/*pre-line gør så linjeskiftene fra Supabase bliver vist på hjemmesiden.*/
+.opening-hours {
+  white-space: pre-line;
+}
 
-   .menu-images {
+.menu-section p {
+  max-width: 60ch;
+  line-height: 1.6;
+  margin-block: 1rem;
+}
+
+.menucards-img {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  align-items: center;
   gap: 20px;
-  margin: 0 auto; 
-}
-
- @media (min-width: 800px) {
-
-  .menu-images {
-    width: 80%;
+  margin-block: 1rem;
   }
- .menu-images {
 
-  width: 70%;
+.menucards-img img {
+  width: 90%;
+  border: 1rem solid var(--beige);
+  }
+
+@media (min-width: 800px) {
+
+.menu-section h1 {
+  margin-block: 3rem;
 }
+
+.menu-section p {
+  max-width: 60ch;
+  line-height: 1.6;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+.menucards-img {
+  margin-bottom: 7rem;
+}
+
+.menucards-img img {
+  width: 70%;
+  border: 2rem solid var(--beige);
+  margin-block: 1rem;
+ }
+
  }
 
 </style>
