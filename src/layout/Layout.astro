@@ -1,5 +1,16 @@
 ---
 import "../styles/global.css";
+const pageTitles = {
+  "/": "Sonny",
+  "/locations": "Locations",
+  "/menu": "Menu",
+  "/merch": "Sonny merch",
+  "/about": "Meet sonny",
+  "/booking": "Booking",
+};
+
+const currentPath = Astro.url.pathname;
+const pageTitle = pageTitles[currentPath] || "sonnycph";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 ---
@@ -7,20 +18,21 @@ import Footer from "../components/Footer.astro";
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-<link rel="icon" type="image/webp" href="/faviconsonny.webp" />
+    <link rel="icon" type="image/webp" href="/faviconsonny.webp" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-    <link rel="stylesheet" href="https://use.typekit.net/mev2dfh.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:ital,wght@0,1..1000;1,1..1000&display=swap" rel="stylesheet">
 
+    <title>{pageTitle}</title>
+    <meta name="description" content="Discover Sonny's official website, explore our menu, book a table and learn more about Sonny." />
+    <link rel="stylesheet" href="https://use.typekit.net/mev2dfh.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:ital,wght@0,1..1000;1,1..1000&display=swap" rel="stylesheet" />
   </head>
   <body>
     <Header />
     <main>
-    <slot />
+      <slot />
     </main>
     <Footer />
   </body>
