@@ -8,7 +8,7 @@ Dette eksamensprojekt har vi til formål, at udvikle et redesign af Sonnys eksis
 
 Hjemmesiden er opbygget af seks primære sider, som tilsammen har formål at præsentere Sonnys brand hvor brugeren kan nemt kan navigere rundt mellem de forskellige sider og funktioner.
 
-## Forside:
+## Index:
 
 Præsenterer Sonny gennem visuelt indhold. Indeholder en bookingknap, som leder brugeren videre til booking. Fungerer som hjemmesidens primære navigationspunkt via links til de øvrige sider.
 
@@ -172,15 +172,16 @@ Her har vi et eksempel på vores objekt:
 {}
 ```
 
-### Felter vi bruger
+### Felter vi benytter
 
-- **id** – bruges til at sende brugeren videre til detaljesiden
-- **title** – opskriftsnavn
-- **description** – beskrivelse af opskriften
-- **category** – opskriftkategori (fx dessert, hovedret, forret)
-- **cookTime** – tilberedningstid i minutter
-- **servings** – antal portioner
-- **thumbnail** – opskriftsbillede
+- **id** – 1, 2 eller 3
+- **location** – Lokation
+- **menulocation** – Menu for lokation
+- **opening** – Åbningstider
+- **allergies** – Allergier
+- **image_breakfast** – Billede af menu
+- **image_lunch** – Billede af menu
+- **image_drinks** – Billede af menu
 
 ---
 
@@ -227,14 +228,11 @@ Det gjorde det nemmere at holde styr på, hvem der lavede hvad.
 
 ## Bæredygtighed
 
-Vi har tænkt bæredygtighed ind i projektet ved at holde page weight under 250 kb samt en enkel informationasarkitektur.
+I udviklingen af vores hjemmeside har vi haft fokus på digital bæredygtighed gennem en struktureret kodeopbygning.
 
-**Tiltag:**
-
-- Ingen videoer
-- Ingen tunge frameworks
-- Genbruge af kode
-- Optimerede billeder
+- Genbrug af komponenter i Astro
+- Optimering af billeder
+- En overskuelig kodebase
 
 ---
 
@@ -264,7 +262,6 @@ Hvis vi skulle arbejde videre med projektet, kunne vi forbedre det ved at tilfø
 
 ## Gruppemedlemmer
 
-- Steen I. Sko
-- Peter Pedal
-- Karsten Lange Løgstrup
-- Pia Planlægger
+- Vilma Baltzer Danielsen
+- Emma Lejel
+- Karla Nodin Friis Jensen
