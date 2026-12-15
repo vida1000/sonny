@@ -4,6 +4,13 @@
 
 Dette eksamensprojekt har vi til formål, at udvikle et redesign af Sonnys eksisterende hjemmeside med fokus på at forbedre den digitale brugeroplevelse. Projektet er foretaget i Astro, hvor vi har arbejdet med Supabase som datakilde, hvor vi har hentet og håndteret dynamisk indhold via et API.
 
+## Teknologi:
+
+- Astro
+- CSS (global.css og index.css)
+- Supabase (REST API til data af menu)
+- Git og GitHub
+
 ## Hjemmesidens opbygning
 
 Hjemmesiden er opbygget af seks primære sider, som tilsammen har formål at præsentere Sonnys brand hvor brugeren kan nemt kan navigere rundt mellem de forskellige sider og funktioner.
@@ -33,7 +40,7 @@ Præsenterer Sonnys brand af en kombination af tekst og billeder. Det er med til
 
 Den direkte adgang til Sonnys bookingsystem af deres 3 lokationer.
 
-## Links
+## Links /** LINKS MANGLER !!! **/
 
 - GitHub repository: [indsæt link]
 - GitHub Pages: [indsæt link]
@@ -84,37 +91,92 @@ Vores projekt er struktueret i forskellige mapper og filer gennem Astro, for at 
 
 ## Hvordan koden fungerer
 
-Vi har opdelt JavaScript, så hver side har sin egen fil.
+Projektet er bygget i Astro, hvor hver side og hvert komponent er en astro-fil. Øverst i vores fil står JavaScript, som kører når siden bliver vist. Dernæst står hvor HTML. De fælles dele som header og footer ligger i komponenter, som bliver genbrugt på tværs af siderne.
 
-### index.js
+## Pages
 
-Bruges på forsiden.
-Her bliver indhold vist dynamisk, fx links eller kategorier.
+Filerne i src/pages bliver hver til en side.
 
-### recipelist.js
+- index.astro: Forsiden
+- locations.astro: Viser de tre lokationer
+- menu.astro: Viser menukort for hver lokation. Data hentes fra en database i Supabase
+- merch.astro: Viser Sonny merch
+- about.astro: Viser information om Sonny
+- booking.astro: Viser booking af borde
 
-Henter data fra Rest API'et og viser en liste med opskrifter på siden.
+### Layout
 
-**Flow:**
+Layout.astro inderholder vores fælles opbygning, som alle vores sider bruger. `<head>`, fonte, header, footer og den angivende margin.
+`<Layout>...</Layout>`bliver lagt ind på siderne, så vi ikke gentager den samme kode
 
-1. Siden loader
-2. JavaScript kører
-3. Data hentes fra Rest API
-4. Data bliver gennemgået med loop
-5. HTML bliver indsat i DOM'en
-6. Brugeren kan klikke på en opskrift
+## Components
 
-### recipedetails.js
+- Header.astro / Footer.astro: Vores header og footer navigation, vises på alle sider.
 
-Bruges til detaljesiden. Den læser et id fra URL'en og henter derefter den rigtige opskrift fra Rest API'et.
+- Location.astro / Cardside.astro: Et card med lokationerns billede, navn og adresse. Benyttes på forsiden, lokationsiden og bookingsiden. Props bestemmer billede og tekst.
 
-Det gør det muligt at genbruge den samme HTML-side til mange opskrifter. I stedet for at lave én side per opskrift, bruger vi ét id i URL'en til at vise det rigtige indhold.
+- Menu.astro: Komponent til de forskellige menukort
 
-### form.js
+- About_card.astro: Card opstilling af tekst og billeder
 
-Styrer formularen og validering af inputfelter.
+- Merch.astro: Card over vores opstillede merch produkter
 
-Denne fil bruges til at sikre, at brugeren udfylder formularen korrekt. Det gør formularen mere brugervenlig og mindsker fejl.
+- Giftcard.astro: Den stylede knap til gavekort, som er lagt som sticky på siden. Ikonet sendes ind via en prop.
+
+Vores komponenter får deres indhold sendt gennem props:
+
+```astro
+---
+const {image, title, text, address} = Astro.props;
+---
+
+```
+
+## menu.astro
+
+Siden henter menudata fra Supabase, og viser det rigtige menukort som hører til hver af de tre lokationer.
+
+**Flowet:**
+
+1. Siden bliver bygget af Astro
+2. Koden øverst i filen bliver kørt
+3. Dataen hentes fra Supabase REST API (`fetch`)
+4. Dataen bliver gennemgået med `.map()``
+5. En HTML bliver oprettet for lokationerne
+6. Brugeren kan se menukortene og filtrer mellem dem
+
+```astro
+---
+const response = await fetch(
+  apiurl + menustableName + "?select=*&order=id",
+  options
+);
+---
+```
+
+## Data fra Supabase /** SKAL MÅSKE RETTES? **/
+
+Menuerne ligger i tabellen _Locationmenus_. Hver række er én lokation med hver deres information.
+
+Et eksempel på vores API objekt:
+
+"id": nummer
+
+"location": Frederiksberg C
+
+"menulocation": Menu at Frederiksberg C
+
+"opening": Åbningstider
+
+"allergies": Tekst om allergier
+
+"image_breakfast": Billede af morgenmenu
+
+"image_breakfast": Billede af frokostmenu
+
+"image_drinks": Billede af drikkemenu
+
+API'et bliver kaldt gennem en _publishable key_.
 
 ---
 
@@ -124,105 +186,149 @@ Vi har lagt vægt på en struktureret navngivning af projektets filer og mapper 
 
 ### Eksempler på variabler
 
+Variablerne er med til at gennem oplysningerne, der skal bruges når data hentes fra Supabase og vises på siderne.
+
 ```javascript
-const recipeContainer;
-const recipeId;
-const selectedCategory;
+- const apiurl: "https://zcxgtpjqvlckbgfjvzri.supabase.co/rest/v1/";
+- const menustableName: "Locationmenus";
+- const data: = await response.json();
+```
+
+Vores komponenter får deres variabler gennem props.
+
+```astro
+const { image, title, address } = Astro.props;
+```
+
+I CSS bruges variabler til farver.
+
+```css
+/*farver*/
+:root {
+  --primary: #f6f5df;
+  --blue: #b8cdd1;
+  --darknavy: #010241;
+  --white: #fafaf9;
+  --beige: #d4ccbf;
+}
 ```
 
 ### Eksempler på funktioner
 
+Funktionerne hentes og kontrollerer samt viser dataen.
+
 ```javascript
-fetchRecipes();
-showRecipes();
-showRecipeDetails();
-validateForm();
+const data = await response.json();
 ```
 
-Vi har brugt camelCase i JavaScript, fordi det gør koden mere ensartet og lettere at læse.
+`response.json()` omdanner svaret for vores API til JavaScript data
+
+```javascript
+const response = await fetch(apiurl + menustableName + "?select=*&order=id", options);
+```
+
+`fetch` sender en forespørgsel til Supabase og henter vores data
+
+```javascript
+const menuData = Array.isArray(data) ? data : [];
+```
+
+`Array.isArray` kontrollerer at vores svar er en liste. Hvis ikke, kommer der fejkbesked, som fortæller hvad Supabase har returneret.
+
+```astro
+        {menuData.map((menu: any) => (
+
+        <button
+            class="location-button"
+            data-location-id={menu.id}>
+            {menu.location}
+        </button>
+      ))}
+```
+
+`.map` går vores data igennem og danner et afsnit for hver vores 3 lokationer, så menukortene bliver vist.
 
 ---
 
 ## Kommentarer i koden
 
-Vi har anvendt kommentarer i koden som en form for vejledning, der gør det lettere at forstå kodens opbygning.
+Vi har gjort brug af kommentarar i koden, som en form for vejledning og hjælp til hinanden.
 
 **Eksempel:**
 
 ```javascript
-// Henter opskrifter fra Rest API'et
-async function fetchRecipes() {
-  const res = await fetch(apiURL);
-  const data = await res.json();
-  return data.recipes;
-}
-```
+// Gemmer vores Supabase publishable key, som bruges til at få adgang til API'et.
+const key = "sb_publishable_ApErz6KNV2fnAn_umgxm4g_eFfiVuf4";
 
-Vi har prøvet ikke at skrive kommentarer til helt åbenlyse ting, men kun dér hvor det hjælper forståelsen.
+// Opretter options til vores fetch-request.
+const options = {
+  headers: {
+    // Sender vores API-nøgle med, så Supabase kan identificere projektet.
+    apikey: key,
+  },
+};
+```
 
 ---
 
-## Data og JSON-struktur
+## Data og JSON-struktur + felter
 
-Vi henter data fra et API i JSON-format gennem Supabase.
+Vi henter data fra et API i JSON-format gennem Supabase. Menuerne ligger i tabellen _Locationmenus_. Hver række er én lokation med hver deres information.
 
 Her har vi et eksempel på vores objekt:
 
 ```json
-{}
+{
+
+"id": nummer
+
+"location": frederiksberg C
+
+"menulocation": menu at Frederiksberg C
+
+"opening": åbningstider
+
+"allergies": tekst om allergier
+
+"image_breakfast": billede af morgenmenu
+
+"image_breakfast": billede af frokostmenu
+
+"image_drinks": billede af drikkemenu
+}
+
 ```
 
-### Felter vi benytter
-
-- **id** – 1, 2 eller 3
-- **location** – Lokation
-- **menulocation** – Menu for lokation
-- **opening** – Åbningstider
-- **allergies** – Allergier
-- **image_breakfast** – Billede af menu
-- **image_lunch** – Billede af menu
-- **image_drinks** – Billede af menu
-
----
-
-## Formular og validering
-
-Vi har lavet en formular, hvor brugeren kan indtaste oplysninger.
-
-**HTML-validering:**
-
-- `required` – feltet skal udfyldes
-- `type="email"` – validerer email-format
-- `type="number"` – accepterer kun tal
-
-Det sikrer, at brugeren ikke kan sende formularen, hvis felterne ikke er udfyldt korrekt.
+API'et bliver kaldt gennem en _publishable key_.
 
 ---
 
 ## Git og branches
 
-Vi har brugt GitHub til at samarbejde om projektet.
-
-Vi har arbejdet med branches, så vi ikke sad og ændrede i det samme på samme tid.
-
-Vi navngav branchene med feature først og navnet på den, der lavede branchen til sidst.
+Vi arbejder i forskellige branches og ikke direkte i main.
 
 ### Eksempler på branches
 
-- `feature-forside-steen`
-- `feature-opskriftsliste-peter`
-- `feature-detaljeside-karsten`
-- `feature-formular-pia`
+1. Opret:
+
+- git pull
+- git gå til main
+- git create new branch
+- git navn på branch
 
 ### Workflow
 
-1. Lave en branch med feature-navn og eget navn til sidst
-2. Kode en feature
-3. Committe ændringer
-4. Pushe til GitHub
-5. Merge til main når det virkede
+1. _Oprettelse af branch_: Der oprettes en ny branch for hver feature.
 
-Det gjorde det nemmere at holde styr på, hvem der lavede hvad.
+2. _Udviklingen_; Featuren udvikles i den enkelte branch.
+
+3. _Commit_: Ændringerne gennems løbende via beskrivende commit-beskeder.
+
+4. _Push_: Branch oploades til GitHub, så arbejdet er tilgængeligt for hele gruppen.
+
+5. _Merge_: Når feature fungerer, merches den ind i `main`.
+
+Workflowet gjorde det muligt at arbejde på tværs af de forskellige dele af projektet, uden at overskrive hinandens kode. Branchnavnene gjorde det nemmere at se hvem der udviklede hvad i projektet.
 
 ---
 
@@ -238,25 +344,19 @@ I udviklingen af vores hjemmeside har vi haft fokus på digital bæredygtighed g
 
 ## Udfordringer undervejs
 
-En af vores udfordringer var at få data fra Rest API’et vist korrekt på siderne.
-Det var også lidt svært at få id med videre i URL’en til detaljesiden.
+En af vores største udfordringer var at hente vores data fra Supabase REST API, og få den vist korrekt på menusiden. Fejlene var ofte svære at spore, da fejlen først blev vist, da koden forsøgte at gennemgå vores API med `.map()`.
 
-**Løsninger:**
+**Problemerne og løsningen**;
 
-- Console.logge data undervejs
-- Teste fetch-kald separat
-- Bruge URLSearchParams
-- Dele opgaverne mere tydeligt i gruppen
+- Tabel og kolonner: Tabelnavnet (`Locationmenus`) skal skrives præcist i vores database
+
+- Adgang til data: Tabellen skulle være tilgængelig for læsning via vores API, før dataen kunne vises.
+
+Vores fejl blev løst, gennem console.log, samt da vi undersøgte API'ets svar direkte i konsolen, som viser hvad Supabase returnerer
 
 ---
 
-## Mulige forbedringer
-
-Hvis vi skulle arbejde videre med projektet, kunne vi forbedre det ved at tilføje:
-
-- Søgefunktion
-- Error handling
-- Loading state
+## Mulige forbedringer ???
 
 ---
 
