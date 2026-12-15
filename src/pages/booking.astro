@@ -1,12 +1,12 @@
 ---
 import Layout from "../layout/Layout.astro";
 import Location from "../components/Location.astro";
+import svg from "../assets/sonny_img/Gift.svg";
 
 import location1 from "../assets/sonny_img/indre_front.png";
 import location2 from "../assets/sonny_img/frb_front.png";
 import location3 from "../assets/sonny_img/oebro_front.png";
 import Giftcard from "../components/Giftcard.astro";
-import image from "../assets/sonny_img/giftcard.png";
 ---
 
 <Layout>
@@ -15,7 +15,7 @@ import image from "../assets/sonny_img/giftcard.png";
   <p>We do though recommend that you book a table in the busy hours around lunch in the weekdays and breakfasts and lunch in the weekends.</p>
   <p>For parties more than 6 people please contact us at hello@sonnycph.dk or +45 33147272.</p>
 
-  <Giftcard/>
+  <Giftcard image={svg}/>
 
   <!-- lokationcards -->
   <div class="locations-grid">
