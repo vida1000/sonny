@@ -42,10 +42,18 @@
   font-size: 1.4rem;
 }
 
-.link_wrapper a {
+.link_wrapper a,
+.golocation_cta {
   text-decoration: none;
+  transition: transform 0.3s ease;
 }
 
+/* HOVER - TEKSTEN RYKKER MOD HØJRE */
+
+.link_wrapper a:hover,
+.golocation_cta:hover {
+  transform: translateX(5px);
+}
 /* .link_wrapper a:hover,
 .golocation_cta:hover {
   border-bottom: 1px solid var(--darknavy);
@@ -56,9 +64,7 @@
 /* Vælger alle de div-elementer, der ligger direkte inde i .gallery */
 .gallery > div {
   animation: SlideIn linear both; /* slideIn=animationsnavn, linear=jævn hastighed, both=bruger både start- og slutværdier */
-  animation-timeline: view(
-
-  ); /*Animationen følger elementets placering på skærmen, når man scroller*/
+  animation-timeline: view(); /*Animationen følger elementets placering på skærmen, når man scroller*/
   animation-range: entry 0% entry 80%; /* Styrer hvornår animationen starter og slutter */
 }
 

@@ -1,67 +1,68 @@
 ---
-const { image, address, title, } = Astro.props
+const { image, address, title } = Astro.props;
 ---
 
-
-<div class="location-box"> 
-    <img class="location-img" src={image.src}  alt={`${title}, ${address}`} />
-    <div class="location-text">
+<div class="location-box">
+  <img class="location-img" src={image.src} alt={`${title}, ${address}`} />
+  <div class="location-text">
     <h2>{address}</h2>
     <h3>{title}</h3>
-    <slot/>
-    
-    <a href="/menu" class="menu-link">MENU</a>
-<button class="button">BOOK A TABLE</button>
+    <slot />
 
+    <a href="/menu" class="menu-link">
+      MENU →
+    </a>
+    <button class="button">BOOK A TABLE</button>
+  </div>
 </div>
 
+<style>
+  .location-box {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-bottom: 8rem;
+    gap: 10px;
+    width: 100%;
+  }
 
- </div>
+  .location-img {
+    width: 100%;
+    object-fit: cover;
+  }
 
- <style>
+  .menu-link {
+    text-decoration: none;
+    display: block;
+    width: fit-content;
+    font-weight: 500;
+    font-size: 1.4rem;
+    transition: transform 0.3s ease;
+  }
 
-.location-box{
-display: grid;
-grid-template-columns: 1fr;
-margin-bottom: 8rem;
-gap: 10px;
-width: 100%;
-}
+  /* HOVER */
+  .menu-link:hover {
+    transform: translateX(5px);
+  }
 
-.location-img{
-width: 100%;
-object-fit: cover;
-}
+  .locationsite_intro {
+    margin-bottom: 4rem;
+  }
 
-.menu-link{
-text-decoration: underline;
-display: block; /* sender knappen ned på linjen under*/
-font-weight: bold;
-font-size: 0.8rem;  
-}
+  @media (min-width: 800px) {
+    .location-box {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .location-box:nth-of-type(2) .location-text {
+      order: 1;
+    }
 
-.locationsite_intro {
-margin-bottom: 4rem;
-}
+    .location-box:nth-of-type(2) .location-img {
+      order: 2;
+    }
 
-@media (min-width: 800px){
-.location-box{
-grid-template-columns: 1fr 1fr;
-gap: 20px;
-}
-.location-box:nth-of-type(2) .location-text{
-order: 1;
-}
-
-.location-box:nth-of-type(2) .location-img{
-order: 2;
-}
-
-.menu-link{
-font-size: 1.2rem;
-}
-
-}
-
-
- </style>
+    .menu-link {
+      font-size: 1.2rem;
+    }
+  }
+</style>
