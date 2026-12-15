@@ -1,6 +1,8 @@
 ---
 import Layout from "../layout/Layout.astro";
+import svg from "../assets/sonny_img/Gift.svg";
 import "../styles/index.css";
+import Giftcard from "../components/Giftcard.astro";
 import Location from "../components/Location.astro";
 import heroimg from "../assets/sonny_img/herosektion.jpeg";
 import location1 from "../assets/sonny_img/indre_front.jpeg";
@@ -21,6 +23,7 @@ import img12 from "../assets/sonny_img/forside_grid11.jpeg";
 ---
 
 <Layout>
+  <Giftcard image={svg} />
   <section>
     <div>
       <img class="heroimg" src={heroimg.src} alt="Frederiksberg udendørsområde" />

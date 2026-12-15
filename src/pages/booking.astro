@@ -10,69 +10,54 @@ import Giftcard from "../components/Giftcard.astro";
 ---
 
 <Layout>
+  <Giftcard image={svg} />
   <h1>PLANNING A VISIT?</h1>
   <p>During the weekends we are often quite busy, but we do our best to make space for guests without reservations as well and make your time here comfortable.</p>
   <p>We do though recommend that you book a table in the busy hours around lunch in the weekdays and breakfasts and lunch in the weekends.</p>
   <p>For parties more than 6 people please contact us at hello@sonnycph.dk or +45 33147272.</p>
 
-  <Giftcard image={svg}/>
-
   <!-- lokationcards -->
   <div class="locations-grid">
+    <div class="location-sektion">
+      <Location image={location1} title="KØBENHAVN K" address="Rådhusstræde 5" />
+      <button class="button">BOOK A TABLE</button>
+    </div>
 
     <div class="location-sektion">
-    <Location image={location1} title="KØBENHAVN K" address="Rådhusstræde 5" />
-    <button class="button">BOOK A TABLE</button>
-</div>
+      <Location image={location2} title="FREDERIKSBERG C" address="Frederiksberg Allé 12" />
+      <button class="button">BOOK A TABLE</button>
+    </div>
 
-<div class="location-sektion">
-    <Location image={location2} title="FREDERIKSBERG C" address="Frederiksberg Allé 12" />
-    <button class="button">BOOK A TABLE</button>
-</div>
-
-<div class="location-sektion">
-    <Location image={location3} title="ØSTERBRO" address="Østerbrogade 56" />
-    <button class="button">BOOK A TABLE</button>
-</div>
-  
-    
-   </div>
-
+    <div class="location-sektion">
+      <Location image={location3} title="ØSTERBRO" address="Østerbrogade 56" />
+      <button class="button">BOOK A TABLE</button>
+    </div>
+  </div>
 </Layout>
 
 <style>
-
-.locations-grid {
-  display: flex;
-  flex-direction: column;
-}
-
-@media (min-width: 800px) {
   .locations-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-  }
-
-  .location-sektion{
     display: flex;
     flex-direction: column;
-    gap: 10px;
-
   }
 
-  .location-sektion button{
-    width: 50%;
-    margin: 15px auto 0;
-    margin-bottom: 90px;
+  @media (min-width: 800px) {
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .location-sektion {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .location-sektion button {
+      width: 50%;
+      margin: 15px auto 0;
+      margin-bottom: 90px;
+    }
   }
-}
-
-
-
-
-
-
-
-
 </style>

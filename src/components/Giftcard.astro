@@ -1,57 +1,67 @@
 ---
-const {image} = Astro.props
+const { image } = Astro.props;
 ---
 
-
- <a href="/gavekort" class="giftcard">
- <img src={image.src} alt=""/>
-GIFTCARD</a>
+<a href="/gavekort" class="giftcard">
+  <img src={image.src} alt="" />
+  GIFTCARD
+</a>
 
 <style>
-
-.giftcard {
+  /* MOBIL - standard */
+  .giftcard {
     display: flex;
     justify-content: flex-end;
     align-items: center;
 
     position: fixed;
-    right: 8rem;
+    right: 1rem;
+    bottom: 1rem;
     z-index: 10;
-    width: 200px;
+
+    width: 130px;
     height: 0.3rem;
-    top: 30%;
+    padding: 25px 30px;
 
     background-color: var(--beige);
     color: var(--darknavy);
     font-weight: bold;
-    font-size: 1.5rem;
+    font-size: 1rem;
     outline: 2px solid var(--darknavy);
-    outline-offset: -10px;
-    padding: 35px 45px;
-}
-
-.giftcard:hover{
+    outline-offset: -8px;
+  }
+  .giftcard:hover {
     background-color: var(--darknavy);
     color: var(--beige);
     border: 2px solid var(--beige);
     outline-color: var(--beige);
-}
+  }
 
-.giftcard img{
+  .giftcard img {
     position: absolute;
-    inset: 0;
-    margin-left: 30px;
-    margin-top: 14px;
-    top: 13%;
-    width: 30px;
+    left: 15px;
+    width: 22px;
     z-index: -1;
-   
-}
+  }
 
-.giftcard:hover img{
-   filter: invert(0.8)
+  .giftcard:hover img {
+    filter: invert(0.8);
+  }
+  /* DESKTOP */
+  @media (min-width: 800px) {
+    .giftcard {
+      right: 2rem;
+      bottom: 2rem;
 
-}
+      width: 200px;
+      height: 0.3rem;
+      padding: 35px 45px;
 
-
+      font-size: 1.5rem;
+    }
+    .giftcard img {
+      width: 30px;
+      left: 30px;
+    }
+  }
 </style>

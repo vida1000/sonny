@@ -1,8 +1,9 @@
 ---
 import type { GetStaticPaths } from "astro";
 import Layout from "../layout/Layout.astro";
+import svg from "../assets/sonny_img/Gift.svg";
 import MerchCard from "../components/Merchcard.astro";
-
+import Giftcard from "../components/Giftcard.astro";
 import merch1 from "../assets/sonny_img/merch_longsleeve.jpeg";
 import merch2 from "../assets/sonny_img/merch_placeholder.jpg";
 import merch3 from "../assets/sonny_img/merch_togocup.jpg";
@@ -12,6 +13,7 @@ import merch6 from "../assets/sonny_img/merch_coffee.jpg";
 ---
 
 <Layout>
+  <Giftcard image={svg} />
   <section>
     <h1>A little something from Sonny</h1>
     <p>Take a look at some of our favourite Sonny goods. From everyday essentials to limited editions, there's a little something for everyone.</p>
@@ -45,8 +47,6 @@ import merch6 from "../assets/sonny_img/merch_coffee.jpg";
       <MerchCard image={merch6} title="Roasted coffee beans 100g" price="189" />
     </div>
   </section>
-
-
 </Layout>
 
 <style>
