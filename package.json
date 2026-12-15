@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@supabase/server": "^1.10.0",
     "astro": "^7.4.14"
   }
 }
