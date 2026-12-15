@@ -3,15 +3,12 @@ import type { GetStaticPaths } from "astro";
 import Layout from "../layout/Layout.astro";
 import MerchCard from "../components/Merchcard.astro";
 
-import merch1 from "../assets/sonny_img/merch_limitededition.png";
-import merch2 from "../assets/sonny_img/merch_sonnyxcabramug.png";
-import merch3 from "../assets/sonny_img/merch_placeholder.png";
-import merch4 from "../assets/sonny_img/merch_longsleeve.png";
-import merch5 from "../assets/sonny_img/merch_granola.png";
-import merch6 from "../assets/sonny_img/merch_keepcup.png";
-import merch7 from "../assets/sonny_img/merch_totebag.png";
-import merch8 from "../assets/sonny_img/merch_matchagranola.png";
-import merch9 from "../assets/sonny_img/merch_box.png";
+import merch1 from "../assets/sonny_img/merch_longsleeve.jpeg";
+import merch2 from "../assets/sonny_img/merch_placeholder.jpg";
+import merch3 from "../assets/sonny_img/merch_togocup.jpg";
+import merch4 from "../assets/sonny_img/merch_totebag.jpeg";
+import merch5 from "../assets/sonny_img/merch_matcha-granola.jpg";
+import merch6 from "../assets/sonny_img/merch_coffee.jpg";
 ---
 
 <Layout>
@@ -26,7 +23,7 @@ import merch9 from "../assets/sonny_img/merch_box.png";
   <!-- grid med stort billede til højre -->
   <section class="merch-grid">
     <div>
-      <MerchCard image={merch1} title="Sonny 10-year anniversary cap - limited edition" price="COMING SOON" />
+      <MerchCard image={merch1} title="Sonny long sleeve" price="399" />
     </div>
     <div>
       <MerchCard image={merch2} title="Sonny x Cabra mug" price="275" />
@@ -39,28 +36,17 @@ import merch9 from "../assets/sonny_img/merch_box.png";
   <!-- grid med stort billede til venstre -->
   <section class="merch-row-reverse">
     <div>
-      <MerchCard image={merch4} title="Sonny long sleeve " price="399" />
+      <MerchCard image={merch4} title="Sonny tote bag" price="120" />
     </div>
     <div>
       <MerchCard image={merch5} title="Matcha coconut roasted granola" price="89" />
     </div>
     <div>
-      <MerchCard image={merch6} title="Sonny Juice KeepCup" price="150" />
+      <MerchCard image={merch6} title="Roasted coffee beans 100g" price="189" />
     </div>
   </section>
 
-  <!-- grid med stort billede til højre -->
-  <section class="merch-grid">
-    <div>
-      <MerchCard image={merch7} title="Sonny tote bag" price="120" />
-    </div>
-    <div>
-      <MerchCard image={merch8} title="Honey roasted granola" price="89" />
-    </div>
-    <div>
-      <MerchCard image={merch9} title="Sonny x LA CABRA collaboration box" price="175" />
-    </div>
-  </section>
+
 </Layout>
 
 <style>
