@@ -17,6 +17,24 @@ const { image, address, title } = Astro.props;
 </div>
 
 <style>
+  /* Vælger alle de div-elementer, der ligger direkte inde i .gallery */
+  .location-box {
+    animation: SlideIn linear both; /* slideIn=animationsnavn, linear=jævn hastighed, both=bruger både start- og slutværdier */
+    animation-timeline: view(); /*Animationen følger elementets placering på skærmen, når man scroller*/
+    animation-range: entry 0% entry 80%; /* Styrer hvornår animationen starter og slutter */
+  }
+
+  @keyframes SlideIn {
+    from {
+      opacity: 0; /* starter usynligt */
+      transform: translateY(60px); /* Starter 60px længere nede */
+    }
+
+    to {
+      opacity: 1; /*bliver synlig*/
+      transform: translateY(0); /*Bevæger sig til sin normale placering*/
+    }
+  }
   .location-box {
     display: grid;
     grid-template-columns: 1fr;

@@ -23,14 +23,25 @@ const { image, title, price } = Astro.props;
   }
 
   .merch-info h3 {
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 400;
     margin: 0;
   }
 
   .merch-info p {
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 400;
     margin: 0;
+  }
+  @media (min-width: 800px); {
+     .merch-info h3 {
+    font-size: 24px;
+    
+  }
+
+  .merch-info p {
+    font-size: 24px;
+   
+  }
   }
 </style>
