@@ -21,103 +21,105 @@ import img12 from "../assets/sonny_img/forside_grid11.jpeg";
 ---
 
 <Layout>
-<section>
-  <div>
-    <img class="heroimg" src={heroimg.src} alt="Frederiksberg udendørsområde" />
-    <button class="button">BOOKING</button>
-  </div>
+  <section>
+    <div>
+      <img class="heroimg" src={heroimg.src} alt="Frederiksberg udendørsområde" />
+      <a class="button" href="/booking">
+        BOOKING
+      </a>
+    </div>
   </section>
 
-<section class="indexlocations">
-  <h2>LOCATIONS</h2>
+  <section class="indexlocations">
+    <h2>LOCATIONS</h2>
 
-  <p>Your Sonny spot is closer than you think. Explore all three locations, find the one nearest you and come by for a visit.</p>
+    <p>Your Sonny spot is closer than you think. Explore all three locations, find the one nearest you and come by for a visit.</p>
 
-  <!-- lokationcards -->
-  <div class="locations_grid">
+    <!-- lokationcards -->
+    <div class="locations_grid">
       <Location image={location1} title="KØBENHAVN K" address="Rådhusstræde 5" />
 
       <Location image={location2} title="FREDERIKSBERG C" address="Frederiksberg Allé 12" />
 
       <Location image={location3} title="ØSTERBRO" address="Østerbrogade 56" />
     </div>
-    <a class="golocation_cta" href="/locations">GO TO LOCATIONS → </a>
- </section>
+    <a class="golocation_cta" href="/locations">
+      GO TO LOCATIONS →{" "}
+    </a>
+  </section>
 
- <section>
-  <h2>HUNGRY FOR MORE?</h2>
-  <p>A little look into our everyday life at Sonny. Browse through our gallery and get to know us a little better.</p>
-  <div class="link_wrapper">
-    <a href="/about">MEET SONNY → </a>
-    <a href="/merch">SONNY MERCH → </a>
-    <a href="/menu">SEE MENU → </a>
-  </div>
+  <section>
+    <h2>HUNGRY FOR MORE?</h2>
+    <p>A little look into our everyday life at Sonny. Browse through our gallery and get to know us a little better.</p>
+    <div class="link_wrapper">
+      <a href="/about">MEET SONNY → </a>
+      <a href="/merch">SONNY MERCH → </a>
+      <a href="/menu">SEE MENU → </a>
+    </div>
 
-  <!-- billedgalleri -->
+    <!-- billedgalleri -->
 
-  <!-- figure og figcaption fortæller søgemaskinen at billede og tekst hører sammen -->
-<div class="gallery">
-   
-  <div class="img1">
-    <img class="img1" src={img1.src} alt="plated toast" />
-    <p>Sonny Croque</p>
-  </div>
+    <!-- figure og figcaption fortæller søgemaskinen at billede og tekst hører sammen -->
+    <div class="gallery">
+      <div class="img1">
+        <img class="img1" src={img1.src} alt="plated toast" />
+        <p>Sonny Croque</p>
+      </div>
 
-  <div class="img2">
-    <img class="img2" src={img2.src} alt="frederiksberg interior" />
-    <p>Inside at Frederiksberg location</p>
-  </div>
-   
-  <div class="img3">
-    <img class="img3" src={img3.src} alt="østerbro outside" />
-    <p>Outside area at Østerbro</p>
-  </div>
-   
-  <div class="img4">
-     <img class="img4" src={img4.src} alt="green juice" />
-     <p>The green Sonny juice</p>
-  </div>
+      <div class="img2">
+        <img class="img2" src={img2.src} alt="frederiksberg interior" />
+        <p>Inside at Frederiksberg location</p>
+      </div>
 
-  <div class="img5">
-    <img class="img5" src={img5.src} alt="coffee cup" />
-    <p>Sonny cup x La Cabra. Buy in our stores</p>
-  </div>
-   
-  <div class="img6">
-    <img class="img6" src={img6.src} alt="man making coffee" />
-    <p>Coffee Collaboration with La Cabra</p>
-  </div>
-  
-  <div class="img7">
-    <img class="img7" src={img7.src} alt="interior frb" />
-    <p>The interior</p>
-  </div>
-  
-  <div class="img8">
-    <img class="img8" src={img8.src} alt="frittata" />
-    <p>Green Frittata</p>
-  </div>
+      <div class="img3">
+        <img class="img3" src={img3.src} alt="østerbro outside" />
+        <p>Outside area at Østerbro</p>
+      </div>
 
-  <div class="img9">
-    <img class="img9" src={img9.src} alt="outsite indre" />
-    <p>Outside of Rådhusstræde</p>
- </div>
-   
-  <div class="img10">
-    <img class="img10" src={img10.src} alt="art" />
-    <p>Art by a friend of the house</p>
-  </div>
+      <div class="img4">
+        <img class="img4" src={img4.src} alt="green juice" />
+        <p>The green Sonny juice</p>
+      </div>
 
-  <div class="img11">
-    <img class="img11" src={img11.src} alt="totebag" />
-    <p>Sonny totebag. Buy in our stores</p>
-  </div>
+      <div class="img5">
+        <img class="img5" src={img5.src} alt="coffee cup" />
+        <p>Sonny cup x La Cabra. Buy in our stores</p>
+      </div>
 
-  <div class="img12">
-    <img class="img12" src={img12.src} alt="østerbro inside">
-    <p>Inside area of Østerbro</p>
-  </div>
-</div>
+      <div class="img6">
+        <img class="img6" src={img6.src} alt="man making coffee" />
+        <p>Coffee Collaboration with La Cabra</p>
+      </div>
 
-</section>
+      <div class="img7">
+        <img class="img7" src={img7.src} alt="interior frb" />
+        <p>The interior</p>
+      </div>
+
+      <div class="img8">
+        <img class="img8" src={img8.src} alt="frittata" />
+        <p>Green Frittata</p>
+      </div>
+
+      <div class="img9">
+        <img class="img9" src={img9.src} alt="outsite indre" />
+        <p>Outside of Rådhusstræde</p>
+      </div>
+
+      <div class="img10">
+        <img class="img10" src={img10.src} alt="art" />
+        <p>Art by a friend of the house</p>
+      </div>
+
+      <div class="img11">
+        <img class="img11" src={img11.src} alt="totebag" />
+        <p>Sonny totebag. Buy in our stores</p>
+      </div>
+
+      <div class="img12">
+        <img class="img12" src={img12.src} alt="østerbro inside" />
+        <p>Inside area of Østerbro</p>
+      </div>
+    </div>
+  </section>
 </Layout>
