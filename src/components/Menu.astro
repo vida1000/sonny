@@ -21,6 +21,10 @@ const { data } = Astro.props;
     white-space: pre-line;
   }
 
+  .menu-section {
+    margin-bottom: 3rem;
+  }
+
   .menu-section p {
     max-width: 60ch;
     line-height: 1.6;
@@ -42,15 +46,20 @@ const { data } = Astro.props;
 
   @media (min-width: 800px) {
     .menu-section h1 {
-      margin-block: 3rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
     }
 
     .menu-section p {
-      max-width: 60ch;
-      line-height: 1.6;
-      margin-top: 2rem;
-      margin-bottom: 2rem;
+      max-width: 50ch;
+      margin-top: 1rem;
+      margin-bottom: 4.5rem;
     }
+
+    .menu-section p:nth-of-type(2) {
+    margin-bottom: 1.5rem;
+    }
+
     .menucards-img {
       margin-bottom: 7rem;
     }
