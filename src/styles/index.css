@@ -12,9 +12,10 @@ section:has(.heroimg) > div {
 
 /* STYLING AF HERO-BILLEDET */
 .heroimg {
-  width: 100%;
-  height: 450px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   margin-bottom: 60px;
+  height: 400px;
   object-fit: cover;
   display: block;
 }
@@ -128,7 +129,7 @@ section:has(.heroimg) .button:hover {
   /* COMPUTER */
 
   .heroimg {
-    height: 600px;
+    height: 35rem;
   }
 
   section:has(.heroimg) .button {
