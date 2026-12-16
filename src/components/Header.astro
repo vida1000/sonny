@@ -1,12 +1,14 @@
 ---
 const pathname = Astro.url.pathname;
+import Image from "astro/components/Image.astro";
 import instagramLogo from "../assets/sonny_img/instagramLOGO.svg";
+import sonnyLOGO from "../assets/sonny_img/sonnylogo.svg";
 ---
 
 <header class="site-header">
   <nav class="site-nav" aria-label="Hovedmenu">
     <a href="/" class="logo">
-      <img src="/sonnyLOGO.svg" alt="Sonny logo" />
+      <Image src={sonnyLOGO} alt="Sonny logo" />
     </a>
 
     <button class="menu-toggle" aria-label="Åbn menu" aria-expanded="false">
@@ -41,7 +43,7 @@ import instagramLogo from "../assets/sonny_img/instagramLOGO.svg";
       </li>
       <li class="instagram">
         <a href="https://www.instagram.com/sonny.cph/" target="_blank" rel="noopener noreferrer">
-          <img src={instagramLogo.src} alt="Instagram" />
+          <Image src={instagramLogo} alt="Instagram" />
         </a>
       </li>
     </ul>

@@ -1,4 +1,5 @@
 ---
+import Image from "astro/components/Image.astro";
 const { data } = Astro.props;
 ---
 
@@ -9,65 +10,58 @@ const { data } = Astro.props;
 </section>
 
 <section class="menucards-img">
-  <img src={data.image_breakfast} alt="Breakfast menu" />
-  <img src={data.image_lunch} alt="Lunch menu" />
-  <img src={data.image_drinks} alt="Drinks menu" />
+  <Image src={data.image_breakfast} alt="Breakfast menu" />
+  <Image src={data.image_lunch} alt="Lunch menu" />
+  <Image src={data.image_drinks} alt="Drinks menu" />
 </section>
 
 <style>
-
-/*pre-line gør så linjeskiftene fra Supabase bliver vist på hjemmesiden.*/
-.opening-hours {
-  white-space: pre-line;
-}
-
-.menu-section p {
-  max-width: 60ch;
-  line-height: 1.6;
-  margin-block: 1rem;
-}
-
-.menucards-img {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  margin-block: 1rem;
+  /*pre-line gør så linjeskiftene fra Supabase bliver vist på hjemmesiden.*/
+  .opening-hours {
+    white-space: pre-line;
   }
 
-.menucards-img img {
-  width: 90%;
-  border: 1rem solid var(--beige);
+  .menu-section p {
+    max-width: 60ch;
+    line-height: 1.6;
+    margin-block: 1rem;
   }
 
-@media (min-width: 800px) {
+  .menucards-img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-block: 1rem;
+  }
 
-.menu-section h1 {
-  margin-block: 3rem;
-}
+  .menucards-img img {
+    width: 90%;
+    border: 1rem solid var(--beige);
+  }
 
-.menu-section p {
-  max-width: 60ch;
-  line-height: 1.6;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-}
-.menucards-img {
-  margin-bottom: 7rem;
-}
+  @media (min-width: 800px) {
+    .menu-section h1 {
+      margin-block: 3rem;
+    }
 
-.menucards-img img {
-  width: 70%;
-  border: 2rem solid var(--beige);
-  margin-block: 1rem;
- }
+    .menu-section p {
+      max-width: 60ch;
+      line-height: 1.6;
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+    }
+    .menucards-img {
+      margin-bottom: 7rem;
+    }
 
- }
-
+    .menucards-img img {
+      width: 70%;
+      border: 2rem solid var(--beige);
+      margin-block: 1rem;
+    }
+  }
 </style>
-
-
-
 
 <!-- ---
 const {data} = Astro.props;
