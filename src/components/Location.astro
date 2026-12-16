@@ -1,9 +1,10 @@
 ---
 const { image, title, address } = Astro.props;
+import { Image } from "astro:assets";
 ---
 
 <div class="location-card">
-  <img src={image.src} alt={title} />
+  <Image src={image} alt={title} />
 
   <div class="card-text">
     <h2>{title}</h2>
