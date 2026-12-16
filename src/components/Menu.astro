@@ -1,5 +1,5 @@
 ---
-import Image from "astro/components/Image.astro";
+import { Image } from "astro:assets";
 const { data } = Astro.props;
 ---
 
@@ -10,9 +10,9 @@ const { data } = Astro.props;
 </section>
 
 <section class="menucards-img">
-  <Image src={data.image_breakfast} alt="Breakfast menu" />
-  <Image src={data.image_lunch} alt="Lunch menu" />
-  <Image src={data.image_drinks} alt="Drinks menu" />
+  <img src={data.image_breakfast} alt="Breakfast menu" />
+  <img src={data.image_lunch} alt="Lunch menu" />
+  <img src={data.image_drinks} alt="Drinks menu" />
 </section>
 
 <style>

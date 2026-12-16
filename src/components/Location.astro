@@ -1,6 +1,6 @@
 ---
-const { image, title, address } = Astro.props;
 import { Image } from "astro:assets";
+const { image, title, address } = Astro.props;
 ---
 
 <div class="location-card">
@@ -19,13 +19,13 @@ import { Image } from "astro:assets";
     overflow: hidden;
   }
 
-   .location-card img {
-      width: 100%;
-      height: 450px;
-      object-fit: cover;
-      display: block;
-      margin-bottom: 20px;
-    } 
+  .location-card img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 20px;
+  }
 
   .card-text {
     position: absolute;
@@ -40,14 +40,13 @@ import { Image } from "astro:assets";
     color: white;
   }
 
-  .card-text h2{
+  .card-text h2 {
     font-size: 40px;
   }
 
-  .card-text p{
+  .card-text p {
     font-size: 25px;
   }
-
 
   /* @media (min-width: 800px) {
     .locations_grid {
