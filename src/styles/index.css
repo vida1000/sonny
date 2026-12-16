@@ -80,7 +80,7 @@ section:has(.heroimg) .button:hover {
   text-decoration: none;
 }
 
-.link_wrapper {
+.hungry_links {
   display: flex;
   flex-wrap: wrap;
   gap: 30px;
@@ -89,7 +89,7 @@ section:has(.heroimg) .button:hover {
   font-size: 1.2rem;
 }
 
-.link_wrapper a,
+.hungry_links a,
 .golocation_cta {
   text-decoration: none;
   transition: transform 0.3s ease;
@@ -97,11 +97,11 @@ section:has(.heroimg) .button:hover {
 
 /* HOVER - TEKSTEN RYKKER MOD HØJRE */
 
-.link_wrapper a:hover,
+.hungry_links a:hover,
 .golocation_cta:hover {
   transform: translateX(5px);
 }
-/* .link_wrapper a:hover,
+/* .hungry_links a:hover,
 .golocation_cta:hover {
   border-bottom: 1px solid var(--darknavy);
 } */ /*virker ikke på locationcta når jeg har sat display til block på location cta.....*/
@@ -136,8 +136,9 @@ section:has(.heroimg) .button:hover {
     text-decoration: none;
   }
 
-  .link_wrapper {
+  .hungry_links {
     font-size: 1.6rem;
+    gap: 4rem;
   }
   .heroimg {
     height: 35rem;
