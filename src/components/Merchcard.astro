@@ -6,7 +6,7 @@ const { image, title, price } = Astro.props;
 <article class="merch-card">
   <Image src={image} alt={title} />
   <div class="merch-info">
-    <h3>{title}</h3>
+    <p>{title}</p>
     <p>{price} DKK</p>
   </div>
 </article>
@@ -23,7 +23,7 @@ const { image, title, price } = Astro.props;
     object-fit: cover;
   }
 
-  .merch-info h3 {
+  .merch-info p {
     font-size: 14px;
     font-weight: 400;
     margin: 0;
@@ -35,7 +35,7 @@ const { image, title, price } = Astro.props;
     margin: 0;
   }
   @media (min-width: 800px); {
-     .merch-info h3 {
+     .merch-info p {
     font-size: 24px;
     
   }
