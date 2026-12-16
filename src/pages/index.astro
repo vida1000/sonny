@@ -4,7 +4,7 @@ import svg from "../assets/sonny_img/Gift.svg";
 import "../styles/index.css";
 import Giftcard from "../components/Giftcard.astro";
 import Location from "../components/Location.astro";
-import heroimg from "../assets/sonny_img/heroimg.jpeg";
+import heroimg from "../assets/sonny_img/herosektion.jpeg";
 import location1 from "../assets/sonny_img/indre_front.jpeg";
 import location2 from "../assets/sonny_img/frob_front.jpeg";
 import location3 from "../assets/sonny_img/obro_location.jpeg";
@@ -20,13 +20,14 @@ import img9 from "../assets/sonny_img/forside_grid9.jpeg";
 import img10 from "../assets/sonny_img/forside_grid10.jpeg";
 import img11 from "../assets/sonny_img/merch_totebag.jpeg";
 import img12 from "../assets/sonny_img/forside_grid11.jpeg";
+import Image from "astro/components/Image.astro";
 ---
 
 <Layout>
   <Giftcard image={svg} />
   <section>
     <div>
-      <img class="heroimg" src={heroimg.src} alt="Frederiksberg udendørsområde" />
+      <Image class="heroimg" src={heroimg} alt="Frederiksberg udendørsområde" />
       <a class="button" href="/booking">
         BOOKING
       </a>
@@ -65,62 +66,62 @@ import img12 from "../assets/sonny_img/forside_grid11.jpeg";
     <!-- figure og figcaption fortæller søgemaskinen at billede og tekst hører sammen -->
     <div class="gallery">
       <div class="img1">
-        <img class="img1" src={img1.src} alt="plated toast" />
+        <Image class="img1" src={img1} alt="plated toast" />
         <p>Sonny Croque</p>
       </div>
 
       <div class="img2">
-        <img class="img2" src={img2.src} alt="frederiksberg interior" />
+        <Image class="img2" src={img2} alt="frederiksberg interior" />
         <p>Inside at Frederiksberg location</p>
       </div>
 
       <div class="img3">
-        <img class="img3" src={img3.src} alt="østerbro outside" />
+        <Image class="img3" src={img3} alt="østerbro outside" />
         <p>Outside area at Østerbro</p>
       </div>
 
       <div class="img4">
-        <img class="img4" src={img4.src} alt="green juice" />
+        <Image class="img4" src={img4} alt="green juice" />
         <p>The green Sonny juice</p>
       </div>
 
       <div class="img5">
-        <img class="img5" src={img5.src} alt="coffee cup" />
+        <Image class="img5" src={img5} alt="coffee cup" />
         <p>Sonny cup x La Cabra. Buy in our stores</p>
       </div>
 
       <div class="img6">
-        <img class="img6" src={img6.src} alt="man making coffee" />
+        <Image class="img6" src={img6} alt="man making coffee" />
         <p>Coffee Collaboration with La Cabra</p>
       </div>
 
       <div class="img7">
-        <img class="img7" src={img7.src} alt="interior frb" />
+        <Image class="img7" src={img7} alt="interior frb" />
         <p>The interior</p>
       </div>
 
       <div class="img8">
-        <img class="img8" src={img8.src} alt="frittata" />
+        <Image class="img8" src={img8} alt="frittata" />
         <p>Green Frittata</p>
       </div>
 
       <div class="img9">
-        <img class="img9" src={img9.src} alt="outsite indre" />
+        <Image class="img9" src={img9} alt="outsite indre" />
         <p>Outside of Rådhusstræde</p>
       </div>
 
       <div class="img10">
-        <img class="img10" src={img10.src} alt="art" />
+        <Image class="img10" src={img10} alt="art" />
         <p>Art by a friend of the house</p>
       </div>
 
       <div class="img11">
-        <img class="img11" src={img11.src} alt="totebag" />
+        <Image class="img11" src={img11} alt="totebag" />
         <p>Sonny totebag. Buy in our stores</p>
       </div>
 
       <div class="img12">
-        <img class="img12" src={img12.src} alt="østerbro inside" />
+        <Image class="img12" src={img12} alt="østerbro inside" />
         <p>Inside area of Østerbro</p>
       </div>
     </div>

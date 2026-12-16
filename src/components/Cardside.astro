@@ -1,9 +1,10 @@
 ---
+import { Image } from "astro:assets";
 const { image, address, title } = Astro.props;
 ---
 
 <div class="location-box">
-  <img class="location-img" src={image.src} alt={`${title}, ${address}`} />
+  <Image class="location-img" src={image} alt={`${title}, ${address}`} />
   <div class="location-text">
     <h2>{address}</h2>
     <h3>{title}</h3>

@@ -1,9 +1,10 @@
 ---
+import { Image } from "astro:assets";
 const { image, title, text } = Astro.props;
 ---
 
 <article class="about-us_card">
-  <img class="about-us_img" src={image.src} alt={title} />
+  <Image class="about-us_img" src={image} alt={title} />
   <div class="about-us_text">
     <h2>{title}</h2>
     <p>{text}</p>

@@ -1,9 +1,10 @@
 ---
+import { Image } from "astro:assets";
 const { image } = Astro.props;
 ---
 
 <a href="/gavekort" class="giftcard">
-  <img src={image.src} alt="" />
+  <Image src={image} alt="gavekort sløjfe" />
   GIFTCARD
 </a>
 
