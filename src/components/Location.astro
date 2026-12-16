@@ -21,10 +21,10 @@ const { image, title, address } = Astro.props;
 
   .location-card img {
     width: 100%;
-    height: 450px;
+    height: 350px;
     object-fit: cover;
     display: block;
-    margin-bottom: 20px;
+    margin-bottom: 40px;
   }
 
   .card-text {
@@ -41,28 +41,37 @@ const { image, title, address } = Astro.props;
   }
 
   .card-text h2 {
-    font-size: 40px;
+    font-size: 30px;
   }
 
   .card-text p {
-    font-size: 25px;
+    font-size: 20px;
   }
 
-  /* @media (min-width: 800px) {
+  @media (min-width: 800px) {
     .locations_grid {
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
       max-width: 1000px;
       margin-inline: auto;
     }
+
+    .location-card img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 20px;
+    }
+
     .card-text h2 {
-      font-size: 30px;
+      font-size: 35px;
       margin: 0;
     }
 
     .card-text p {
-      font-size: 16px;
+      font-size: 25px;
       margin: 5px 0 0;
     }
-  } */
+  }
 </style>

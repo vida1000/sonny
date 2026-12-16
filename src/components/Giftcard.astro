@@ -11,25 +11,25 @@ const { image } = Astro.props;
 <style>
   /* MOBIL - standard */
   .giftcard {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 10;
-  
-  width: 130px;
-  height: 0.3rem;
-  padding: 25px 30px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: fixed;
+    right: 1rem;
+    bottom: 3rem;
+    z-index: 10;
+    letter-spacing: 0.5px;
+    width: 130px;
+    height: 0.3rem;
+    padding: 25px 30px;
 
-  background-color: var(--beige);
-  color: var(--darknavy);
-  font-weight: bold;
-  font-size: 1rem;
-  outline: 2px solid var(--darknavy);
-  outline-offset: -8px;
-  text-decoration: none;
+    background-color: var(--beige);
+    color: var(--darknavy);
+    font-weight: bold;
+    font-size: 1rem;
+    outline: 2px solid var(--darknavy);
+    outline-offset: -8px;
+    text-decoration: none;
   }
 
   .giftcard:hover {
@@ -53,7 +53,7 @@ const { image } = Astro.props;
   @media (min-width: 800px) {
     .giftcard {
       right: 2rem;
-      bottom: 2rem;
+      bottom: 4rem;
 
       width: 200px;
       height: 0.3rem;
