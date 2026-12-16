@@ -33,6 +33,7 @@
 
     <div class="contact-grid">
       <div class="phone-column">
+        <h3>GIVE US A CALL</h3>
         <p>
           Phone Rådhusstræde 5 <br /> +45 33147272
         </p>
@@ -45,6 +46,7 @@
       </div>
 
       <div class="email-column">
+        <h3>QUESTIONS OR APPLICATIONS</h3>
         <p>
           Email: <br /> hello@sonnycph.dk
         </p>
@@ -70,14 +72,20 @@
     .footer-container {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 40px;
-      margin: 90px 0 15px 0;
+      padding-inline: 6rem;
+      /* gap: 40px; */
+      /* margin: 90px 0 15px 0; */
     }
 
     .opening-hours {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
+
+      row-gap: 10px;
+    }
+
+    .opening-hours p {
+      font-size: 1.2rem;
     }
 
     .opening-title {
@@ -95,29 +103,33 @@
     .email-column {
       display: flex;
       flex-direction: column;
-      gap: 25px;
+      gap: 15px;
     }
     .contact-grid p {
       margin: 0;
+      font-size: 1.2rem;
     }
 
     /* Sørger for at køkkenets lukketider flugter */
     .location {
       display: grid;
       grid-template-rows: auto 1fr auto;
-      gap: 15px;
+      gap: 8px;
     }
-    .footer-container h1 {
-      margin: 0 0 15px 0;
+
+    .footer-container h2 {
+      margin: 0 0 10px 0;
+      font-size: 2.4rem;
     }
 
     .footer-container h3 {
       margin: 0 0 10px 0;
+      font-size: 1.8rem;
     }
 
     .footer-container p {
       margin: 0;
-      line-height: 1.5;
+      line-height: 1.8rem;
     }
   }
 </style>
