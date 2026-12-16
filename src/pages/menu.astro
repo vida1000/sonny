@@ -2,6 +2,8 @@
 // import Menu from "../components/Menu.astro";
 import Layout from "../layout/Layout.astro";
 import { Image } from "astro:assets";
+import svg from "../assets/sonny_img/Gift.svg";
+import Giftcard from "../components/Giftcard.astro";
 import Menuhero from "../assets/sonny_img/menucard_hero.jpg";
 import Menu from "../components/Menu.astro";
 
@@ -31,6 +33,7 @@ const menuData = Array.isArray(data) ? data : [];
 ---
 
 <Layout>
+   <Giftcard image={svg} />
   <section class="filter-section">
     <Image src={Menuhero} alt="image of cinnamon buns" />
 
