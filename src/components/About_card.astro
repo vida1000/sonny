@@ -12,12 +12,9 @@ const { image, title, text } = Astro.props;
 </article>
 
 <style>
-  .about-us_card {
-    display: grid;
-  }
 
   .about-us_img {
-    width: 100%;
+    width: 90%;
     margin-bottom: 40px;
     height: auto;
   }
@@ -54,9 +51,16 @@ const { image, title, text } = Astro.props;
 
   @media (min-width: 800px) {
     .about-us_card {
+      display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr;
-      gap: 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .about-us_img { 
+      height: 700px;
+      object-fit: cover;
     }
 
     /* tekst til højre på række 2 og 4 */
