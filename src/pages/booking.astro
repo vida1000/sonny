@@ -11,12 +11,14 @@ import Giftcard from "../components/Giftcard.astro";
 
 <Layout>
   <Giftcard image={svg} />
-  <section>
-  <h1>PLANNING A VISIT?</h1>
-  <p>During the weekends we are often quite busy, but we do our best to make space for guests without reservations as well and make your time here comfortable.</p>
-  <p>We do though recommend that you book a table in the busy hours around lunch in the weekdays and breakfasts and lunch in the weekends.</p>
-  <p>For parties <strong>more than 6 people</strong>  please contact us at hello@sonnycph.dk or +45 33 14 72 72.</p>
-</section>
+  <section class="visit">
+    <h1>PLANNING A VISIT?</h1>
+    <p>During the weekends we are often quite busy, but we do our best to make space for guests without reservations as well and make your time here comfortable.</p>
+    <p>We do though recommend that you book a table in the busy hours around lunch in the weekdays and breakfasts and lunch in the weekends.</p>
+    <p>
+      For parties <strong>more than 6 people</strong> please contact us at hello@sonnycph.dk or +45 33 14 72 72.
+    </p>
+  </section>
 
   <!-- lokationcards -->
   <section class="locations-grid">
@@ -38,15 +40,22 @@ import Giftcard from "../components/Giftcard.astro";
 </Layout>
 
 <style>
-  p{
-      max-width: 55ch;
-      text-wrap: pretty;
+  p {
+    max-width: 55ch;
+    text-wrap: pretty;
+  }
+  .visit {
+    margin-bottom: 50px;
   }
   .locations-grid {
     display: flex;
     flex-direction: column;
   }
-
+  .location-sektion button {
+    width: 30%;
+    margin-bottom: 6rem;
+    margin-top: 0;
+  }
   @media (min-width: 800px) {
     .locations-grid {
       display: grid;
