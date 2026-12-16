@@ -7,13 +7,13 @@ const pageTitles = {
   "/": "Sonny",
   "/locations": "Locations",
   "/menu": "Menu",
-  "/merch": "Sonny merch",
-  "/about": "Meet sonny",
+  "/sonny_merch": "Sonny Merch",
+  "/meet_sonny": "Meet Sonny",
   "/booking": "Booking",
 };
 
 const currentPath = Astro.url.pathname;
-const pageTitle = pageTitles[currentPath] || "sonnycph";
+const pageTitle = pageTitles[currentPath] || "Sonny";
 ---
 
 <!-- pageTitles: Bestemmer titlen på hver side. 

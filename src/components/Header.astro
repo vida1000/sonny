@@ -27,12 +27,12 @@ import sonnyLOGO from "../assets/sonny_img/sonnylogo.svg";
         </a>
       </li>
       <li>
-        <a href="/merch" aria-current={pathname === "/merch" ? "page" : undefined}>
+        <a href="/sonny_merch" aria-current={pathname === "/sonny_merch" ? "page" : undefined}>
           SONNY MERCH
         </a>
       </li>
       <li>
-        <a href="/about" aria-current={pathname === "/about" ? "page" : undefined}>
+        <a href="/meet_sonny" aria-current={pathname === "/meet_sonny" ? "page" : undefined}>
           MEET SONNY
         </a>
       </li>
@@ -156,6 +156,7 @@ import sonnyLOGO from "../assets/sonny_img/sonnylogo.svg";
 
   .nav-grid a[aria-current="page"] {
     border: 1px solid var(--darknavy);
+    padding-inline: 2rem;
   }
 
   .nav-grid a.button,
@@ -164,7 +165,7 @@ import sonnyLOGO from "../assets/sonny_img/sonnylogo.svg";
   }
 
   .instagram img {
-    width: 35px;
+    width: 45px;
     display: block;
   }
 
@@ -191,7 +192,7 @@ import sonnyLOGO from "../assets/sonny_img/sonnylogo.svg";
     }
 
     .instagram img {
-      width: 35px;
+      margin-top: 8px;
     }
   }
 </style>

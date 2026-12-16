@@ -14,7 +14,7 @@ const { image, title, text } = Astro.props;
 <style>
 
   .about-us_img {
-    width: 90%;
+    width: 100%;
     margin-bottom: 40px;
     height: auto;
   }
@@ -27,9 +27,18 @@ const { image, title, text } = Astro.props;
 
   .about-us_text h2 {
     margin-bottom: 1rem;
+    max-width: 22ch;
   }
 
   /* animationer på cardsne med keyframes - genbruger keyframe fra forsidens galleri*/
+
+.about-us_text p {
+  max-width: 48ch;
+}
+.about-us_card{
+  margin-left: 20px;
+  gap: 3rem;
+}
 
   .about-us_card {
     animation: SlideIn linear both; /* slideIn=animationsnavn, linear=jævn hastighed, both=bruger både start- og slutværdier */
@@ -57,7 +66,6 @@ const { image, title, text } = Astro.props;
       max-width: 1300px;
       margin: 0 auto;
     }
-
     .about-us_img { 
       height: 700px;
       object-fit: cover;
@@ -66,7 +74,11 @@ const { image, title, text } = Astro.props;
     /* tekst til højre på række 2 og 4 */
     .about-us_text {
       grid-column: 2;
-      grid-row: 1;
+      grid-row: 1;  
+    }
+
+    .about-us_text p {
+      max-width: 65ch;
     }
 
     /* Billede til venstre på række 2 og 4 */

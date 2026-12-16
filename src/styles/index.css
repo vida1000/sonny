@@ -24,7 +24,9 @@ section:has(.heroimg) .button {
   position: absolute;
   bottom: 50px;
   left: 50%;
-  transform: translateX(-50%); /* Flytter knappen tilbage med halvdelen af sin egen bredde, så den centreres */
+  transform: translateX(
+    -50%
+  ); /* Flytter knappen tilbage med halvdelen af sin egen bredde, så den centreres */
 
   padding: 30px;
   background-color: var(--blue);
@@ -109,7 +111,9 @@ section:has(.heroimg) .button:hover {
 /* Vælger alle de div-elementer, der ligger direkte inde i .gallery */
 .gallery > div {
   animation: SlideIn linear both; /* slideIn=animationsnavn, linear=jævn hastighed, both=bruger både start- og slutværdier */
-  animation-timeline: view(); /*Animationen følger elementets placering på skærmen, når man scroller*/
+  animation-timeline: view(
+
+  ); /*Animationen følger elementets placering på skærmen, når man scroller*/
   animation-range: entry 0% entry 80%; /* Styrer hvornår animationen starter og slutter */
 }
 
