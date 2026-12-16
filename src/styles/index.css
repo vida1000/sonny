@@ -45,11 +45,11 @@ section:has(.heroimg) .button:hover {
   color: var(--blue);
 }
 
+/* galleri */
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
-  margin-bottom: 30px;
+  column-gap: 20px;
 }
 .gallery img {
   width: 100%;
@@ -104,7 +104,7 @@ section:has(.heroimg) .button:hover {
 /* animationer på galleriet med keyframes*/
 
 /* Vælger alle de div-elementer, der ligger direkte inde i .gallery */
-.gallery > div {
+.gallery > figure {
   animation: SlideIn linear both; /* slideIn=animationsnavn, linear=jævn hastighed, both=bruger både start- og slutværdier */
   animation-timeline: view(
 
@@ -170,6 +170,7 @@ section:has(.heroimg) .button:hover {
     gap: 10px;
     max-width: auto;
     margin: auto;
+    column-gap: 40px;
   }
 
   .gallery img {
