@@ -1,5 +1,5 @@
 ---
-const pathname = Astro.url.pathname;
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 import Image from "astro/components/Image.astro";
 import instagramLogo from "../assets/sonny_img/instagramLOGO.svg";
 import sonnyLOGO from "../assets/sonny_img/sonnylogo.svg";
