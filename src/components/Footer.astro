@@ -2,61 +2,53 @@
 ---
 
 <footer class="footer-container">
-  <div class="opening-hours">
+  <section class="opening-hours">
     <div class="opening-title">
       <h2>OPENING HOURS</h2>
     </div>
+   
     <div class="location">
       <h3>Rådhusstræde 5</h3>
-      <p>
-        Monday-Friday: 7.30-17.00 <br /> Saturday & Sunday: 8.30-17.00
-      </p>
+      <p>Monday-Friday: 7.30-17.00 <br /> Saturday & Sunday: 8.30-17.00</p>
       <p>Kitchen closes at 15.30 every day</p>
     </div>
+
     <div class="location">
       <h3>Frederiksberg Allé 12</h3>
-      <p>
-        Monday-Friday: 8.00-18.00 <br /> Saturday: 8.30-18.00 <br /> Sunday: 8.30-17.00
-      </p>
+      <p>Monday-Friday: 8.00-18.00 <br /> Saturday: 8.30-18.00 <br /> Sunday: 8.30-17.00 </p>
       <p>Kitchen closes at 15.00 every day</p>
     </div>
+
     <div class="location">
       <h3>Østerbrogade 56</h3>
-      <p>
-        Monday-Friday: 7.30-18.00 <br /> Saturday & Sunday 8.30-18.00
-      </p>
+      <p>Monday-Friday: 7.30-18.00 <br /> Saturday & Sunday 8.30-18.00</p>
       <p>Kitchen closes at 15.00 every day except weekends 15.30</p>
     </div>
-  </div>
-  <div class="contact">
+
+  </section>
+
+  <section class="contact">
     <h2>GET IN TOUCH</h2>
 
     <div class="contact-grid">
       <div class="phone-column">
         <h3>GIVE US A CALL</h3>
-        <p>
-          Phone Rådhusstræde 5 <br /> +45 33147272
-        </p>
-        <p>
-          Phone Frederiksberg Allé 12 <br /> +45 53891820
-        </p>
-        <p>
-          Phone Østerbrogade 56 <br /> +45 55625600
-        </p>
+        <p>Phone Rådhusstræde 5 <br /> +45 33147272 </p>
+        <p>Phone Frederiksberg Allé 12 <br /> +45 53891820 </p>
+        <p> Phone Østerbrogade 56 <br /> +45 55625600</p>
       </div>
 
       <div class="email-column">
         <h3>QUESTIONS OR APPLICATIONS</h3>
-        <p>
-          Email: <br /> hello@sonnycph.dk
-        </p>
-        <p>
-          Work with us: <br /> job@sonnycph.dk
+        <p> Email: <br /> hello@sonnycph.dk</p>
+        <p>Work with us: <br /> job@sonnycph.dk
         </p>
       </div>
     </div>
-  </div>
+  </section>
+
 </footer>
+
 
 <style>
   .footer-container {
@@ -68,16 +60,14 @@
     padding: 40px;
   }
 
-  /* .contact .opening-title {
-      margin-bottom: 2rem;
-    } */
-
   .contact-grid {
     margin-top: rem;
   }
+
   .contact-grid p {
     margin-top: 0.4rem;
   }
+
   .email-column {
     margin-top: 4rem;
   }
@@ -86,24 +76,22 @@
     font-size: 2rem;
     font-weight: 600;
   }
+
   .footer-container h3 {
     margin: 50px 0 10px 0;
     font-size: 1.3rem;
     font-weight: 600;
   }
+
   @media (min-width: 800px) {
     .footer-container {
-      display: grid;
       grid-template-columns: 1fr;
       padding-inline: 6rem;
-      /* gap: 40px; */
-      /* margin: 90px 0 15px 0; */
     }
 
     .opening-hours {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-
       row-gap: 10px;
     }
 
@@ -128,8 +116,8 @@
       flex-direction: column;
       margin-top: 5px;
       padding-top: 0;
-      /* gap: 15px; */
     }
+
     .contact-grid p {
       margin: 0;
       font-size: 1.2rem;
@@ -145,7 +133,6 @@
     .footer-container h2 {
       margin: 20px 0 0 0;
       font-size: 2.6rem;
-      font-weight: 600;
     }
 
     .footer-container h3 {

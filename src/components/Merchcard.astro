@@ -3,13 +3,14 @@ import { Image } from "astro:assets";
 const { image, title, price } = Astro.props;
 ---
 
-<article class="merch-card">
+<section class="merch-card">
   <Image src={image} alt={title} />
+  
   <div class="merch-info">
     <p>{title}</p>
     <p>{price} DKK</p>
   </div>
-</article>
+</section>
 
 <style>
   .merch-card {
@@ -28,21 +29,11 @@ const { image, title, price } = Astro.props;
     font-weight: 400;
     margin: 0;
   }
-
-  .merch-info p {
-    font-size: 14px;
-    font-weight: 400;
-    margin: 0;
-  }
   @media (min-width: 800px); {
-     .merch-info p {
-    font-size: 24px;
-    
-  }
 
   .merch-info p {
-    font-size: 24px;
-   
+    font-size: 24px; 
   }
   }
+
 </style>

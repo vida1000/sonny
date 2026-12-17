@@ -1,4 +1,5 @@
 /* HEROSEKTION */
+
 /* 
 section:has(.heroimg) betyder:
 Find en <section>, som indeholder et element med klassen .heroimg.
@@ -28,7 +29,6 @@ section:has(.heroimg) .button {
     -50%
   ); /* Flytter knappen tilbage med halvdelen af sin egen bredde, så den centreres */
 
-  padding: 30px;
   background-color: var(--blue);
   color: var(--darknavy);
   border: 3px solid var(--darknavy);
@@ -45,17 +45,7 @@ section:has(.heroimg) .button:hover {
   color: var(--blue);
 }
 
-/* galleri */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 20px;
-}
-.gallery img {
-  width: 100%;
-  height: 80%;
-  object-fit: cover;
-}
+/* lokations sektion */
 
 .indexlocations {
   margin-bottom: 6rem;
@@ -72,7 +62,6 @@ section:has(.heroimg) .button:hover {
   text-align: right;
   font-weight: 500;
   font-size: 1.2rem;
-  text-decoration: none;
 }
 
 .hungry_links {
@@ -96,20 +85,29 @@ section:has(.heroimg) .button:hover {
 .golocation_cta:hover {
   transform: translateX(5px);
 }
-/* .hungry_links a:hover,
-.golocation_cta:hover {
-  border-bottom: 1px solid var(--darknavy);
-} */ /*virker ikke på locationcta når jeg har sat display til block på location cta.....*/
+
+/* galleri */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 20px;
+}
+.gallery img {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+}
 
 /* animationer på galleriet med keyframes*/
-
 /* Vælger alle de div-elementer, der ligger direkte inde i .gallery */
+
 .gallery > figure {
-  animation: SlideIn linear both; /* slideIn=animationsnavn, linear=jævn hastighed, both=bruger både start- og slutværdier */
+  animation: SlideIn linear both;
   animation-timeline: view(
 
   ); /*Animationen følger elementets placering på skærmen, når man scroller*/
-  animation-range: entry 0% entry 80%; /* Styrer hvornår animationen starter og slutter */
+  animation-range: entry 0% entry 80%;
 }
 
 @keyframes SlideIn {
@@ -127,16 +125,8 @@ section:has(.heroimg) .button:hover {
 /* desktop */
 
 @media (min-width: 800px) {
-  /* COMPUTER */
-  .golocation_cta {
-    font-size: 1.8rem;
-    text-decoration: none;
-  }
+  /* hero sektion */
 
-  .hungry_links {
-    font-size: 1.6rem;
-    gap: 4rem;
-  }
   .heroimg {
     height: 35rem;
   }
@@ -147,6 +137,8 @@ section:has(.heroimg) .button:hover {
     font-size: 28px;
     letter-spacing: 0.5px;
   }
+
+  /* lokationer sektion */
 
   .locations_grid {
     display: grid;
@@ -164,6 +156,19 @@ section:has(.heroimg) .button:hover {
     margin: 5px 0 0;
   }
 
+  /* hungry for more sektion */
+
+  .golocation_cta {
+    font-size: 1.8rem;
+  }
+
+  .hungry_links {
+    font-size: 1.6rem;
+    gap: 4rem;
+  }
+
+  /* galleri */
+
   .gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -178,39 +183,23 @@ section:has(.heroimg) .button:hover {
     aspect-ratio: 2/3; /* så billederne får samme højde og bredde, så de passer sammen i galleriet */
   }
 
-  .img1 {
-    grid-column: 1;
-  }
-  .img2 {
-    grid-column: 2;
-  }
-  .img3 {
-    grid-column: 2;
-  }
-  .img4 {
-    grid-column: 3;
-  }
-  .img5 {
-    grid-column: 1;
-  }
-  .img6 {
-    grid-column: 2;
-  }
-  .img7 {
-    grid-column: 2;
-  }
-  .img8 {
-    grid-column: 3;
-  }
+  .img1,
+  .img5,
   .img9 {
     grid-column: 1;
   }
-  .img10 {
-    grid-column: 2;
-  }
+
+  .img2,
+  .img3,
+  .img6,
+  .img7,
+  .img10,
   .img11 {
     grid-column: 2;
   }
+
+  .img4,
+  .img8,
   .img12 {
     grid-column: 3;
   }

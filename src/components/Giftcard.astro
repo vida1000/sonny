@@ -4,8 +4,7 @@ const { image } = Astro.props;
 ---
 
 <a href="/gavekort" class="giftcard">
-  <Image src={image} alt="gavekort sløjfe" />
-  GIFTCARD
+  <Image src={image} alt="giftcard with bow" /> GIFTCARD
 </a>
 
 <style>
@@ -18,18 +17,19 @@ const { image } = Astro.props;
     right: 1rem;
     bottom: 3rem;
     z-index: 10;
-    letter-spacing: 0.5px;
+
     width: 130px;
-    height: 0.3rem;
     padding: 25px 30px;
 
     background-color: var(--beige);
     color: var(--darknavy);
-    font-weight: bold;
-    font-size: 1rem;
     outline: 2px solid var(--darknavy);
     outline-offset: -8px;
+
+    font-weight: bold;
+    font-size: 1rem;
     text-decoration: none;
+    letter-spacing: 0.5px;
   }
 
   .giftcard:hover {
@@ -43,28 +43,27 @@ const { image } = Astro.props;
     position: absolute;
     left: 15px;
     width: 22px;
-    z-index: -1;
-    width: 100%;
   }
 
   .giftcard:hover img {
+    
     filter: invert(0.8);
   }
   /* DESKTOP */
   @media (min-width: 800px) {
     .giftcard {
-      right: 2rem;
-      bottom: 4rem;
+    right: 2rem;
+    bottom: 4rem;
 
-      width: 200px;
-      height: 0.3rem;
-      padding: 35px 45px;
+    width: 200px;
+    height: 0.3rem;
+    padding: 35px 45px;
 
-      font-size: 1.5rem;
+    font-size: 1.5rem;
     }
     .giftcard img {
-      width: 30px;
-      left: 30px;
+    width: 30px;
+    left: 30px;
     }
   }
 </style>

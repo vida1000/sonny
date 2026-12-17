@@ -354,6 +354,10 @@ Hvis vi skulle videreudvikle hjemmesiden, ville vi blandt andet fokusere på:
 
 - Bookingfunktion: Implementere en fungerende bordbooking, så brugerne kan reservere direkte på hjemmesiden.
 
+- Menukort cta knap: Gøre så menuknapperne på locationsiden fører til meukortet der hører til lokationen.
+
+- linke billeder til insta: billederne i galleriet kunne være billeder fra deres instagram. Hvis man trykker på dem kunne de føre til instaens opslag.
+
 ---
 
 ## Gruppemedlemmer

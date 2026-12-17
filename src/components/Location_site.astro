@@ -3,22 +3,22 @@ import { Image } from "astro:assets";
 const { image, address, title } = Astro.props;
 ---
 
-<div class="location-box">
+<section class="location-box">
   <Image class="location-img" src={image} alt={`${title}, ${address}`} />
+
   <div class="location-text">
     <h2>{address}</h2>
     <h3>{title}</h3>
     <slot />
-
-    <a href="/menu" class="menu-link">
-      MENU →
-    </a>
+    <a href="/menu" class="menu-link"> MENU → </a>
     <button class="button">BOOK A TABLE</button>
   </div>
-</div>
+</section>
 
 <style>
-  /* Vælger alle de div-elementer, der ligger direkte inde i .gallery */
+
+/* animationer*/
+
   .location-box {
     animation: SlideIn linear both; /* slideIn=animationsnavn, linear=jævn hastighed, both=bruger både start- og slutværdier */
     animation-timeline: view(); /*Animationen følger elementets placering på skærmen, når man scroller*/
@@ -36,6 +36,7 @@ const { image, address, title } = Astro.props;
       transform: translateY(0); /*Bevæger sig til sin normale placering*/
     }
   }
+
   .location-box {
     display: grid;
     grid-template-columns: 1fr;

@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 const { data } = Astro.props;
 ---
 
@@ -15,8 +14,9 @@ const { data } = Astro.props;
   <img src={data.image_drinks} alt="Drinks menu" />
 </section>
 
+
 <style>
-  /*pre-line gør så linjeskiftene fra Supabase bliver vist på hjemmesiden.*/
+  /* pre-line gør så linjeskiftene fra Supabase bliver vist på hjemmesiden */
   .opening-hours {
     white-space: pre-line;
   }
@@ -57,7 +57,7 @@ const { data } = Astro.props;
     }
 
     .menu-section p:nth-of-type(2) {
-    margin-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
     }
 
     .menucards-img {
@@ -71,36 +71,3 @@ const { data } = Astro.props;
     }
   }
 </style>
-
-<!-- ---
-const {data} = Astro.props;
----
-
-<section class="menu-section">
-    <h1>{data.menulocation}</h1>
-    <p>{data.opening}</p>
-    <p>{data.allergies}</p>
-</section>
-
-<section>
-  <img src="data.image_breakfast" alt="menucard breakfast">
-  <img src="data.image_lunch" alt="menucard lunch">
-  <img src="data.image_drinks" alt="menucard drinks">
-</section>
-
-
-
-
-<style>
-
-  .menus {
-    display: grid;
-    gap: 20px;
-  }
-  .menus img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-</style> -->

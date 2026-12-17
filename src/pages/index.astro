@@ -4,6 +4,8 @@ import svg from "../assets/sonny_img/Gift.svg";
 import "../styles/index.css";
 import Giftcard from "../components/Giftcard.astro";
 import Location from "../components/Location_card.astro";
+import Image from "astro/components/Image.astro";
+
 import heroimg from "../assets/sonny_img/heroimg.jpg";
 import location1 from "../assets/sonny_img/indre_front.jpg";
 import location2 from "../assets/sonny_img/frob_front.jpg";
@@ -20,23 +22,21 @@ import img9 from "../assets/sonny_img/forside_grid9.jpg";
 import img10 from "../assets/sonny_img/forside_grid10.jpg";
 import img11 from "../assets/sonny_img/merch_totebag.jpg";
 import img12 from "../assets/sonny_img/forside_grid11.jpg";
-import Image from "astro/components/Image.astro";
+
 ---
 
 <Layout>
   <Giftcard image={svg} />
+
   <section>
     <div>
-      <Image class="heroimg" src={heroimg} priority alt="Frederiksberg udendørsområde" />
-      <a class="button" href="/booking">
-        BOOKING
-      </a>
+      <Image class="heroimg" src={heroimg} priority alt="Frederiksberg outdoor area" />
+      <a class="button" href="/booking">BOOKING</a>
     </div>
   </section>
 
   <section class="indexlocations">
     <h2>LOCATIONS</h2>
-
     <p>Your Sonny spot is closer than you think. <br> Explore all three locations, find the one nearest you and come by for a visit.</p>
 
     <!-- lokationcards -->
@@ -47,22 +47,22 @@ import Image from "astro/components/Image.astro";
 
       <Location image={location3} title="ØSTERBRO" address="Østerbrogade 56" />
     </div>
-    <a class="golocation_cta" href="/locations">
-      GO TO LOCATIONS →{" "}
-    </a>
+
+    <a class="golocation_cta" href="/locations"> GO TO LOCATIONS </a>
   </section>
 
   <section>
     <h2>HUNGRY FOR MORE?</h2>
     <p>A little look into our everyday life at Sonny. <br> Browse through our gallery and get to know us a little better.</p>
+    
     <div class="hungry_links">
       <a href="/menu">SEE MENU → </a>
       <a href="/sonny_merch">SONNY MERCH → </a>
       <a href="/meet_sonny">MEET SONNY → </a>
     </div>
 
-    <!-- billedgalleri -->
 
+    <!-- billedgalleri -->
     <!-- figure og figcaption fortæller søgemaskinen at billede og tekst hører sammen -->
     <div class="gallery">
       <figure class="img1">
@@ -126,4 +126,8 @@ import Image from "astro/components/Image.astro";
       </figure>
     </div>
   </section>
+
+  <style>
+    
+  </style>
 </Layout>
