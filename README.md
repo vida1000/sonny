@@ -56,10 +56,10 @@ Siden præsenterer Sonnys brand gennem en kombination af tekst og billeder. Form
 
 Bookingsiden er designet til at give brugeren adgang til bordbooking på Sonnys tre lokationer. Selve bookingfunktionen er dog ikke implementeret i projektet.
 
-## Links /** LINKS MANGLER !!! **/
+## Links
 
 - GitHub repository: [https://github.com/vida1000/sonny.git]
-- GitHub Pages: [indsæt link]
+- GitHub Pages: [https://sonny-cph.netlify.app/]
 - Figma: [https://www.figma.com/design/QCre0X4rhtEs6cVUiGvcQn/2.sem-eksamen?node-id=66-272&t=VeF2zzPbsAnBGgdn-1]
 - Trello: [https://www.figma.com/design/QCre0X4rhtEs6cVUiGvcQn/2.sem-eksamen?node-id=19-5&t=VeF2zzPbsAnBGgdn-1]
 
