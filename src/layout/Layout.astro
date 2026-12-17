@@ -2,18 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-
-const pageTitles = {
-  "/": "Sonny",
-  "/locations": "Locations",
-  "/menu": "Menu",
-  "/sonny_merch": "Sonny Merch",
-  "/meet_sonny": "Meet Sonny",
-  "/booking": "Booking",
-};
-
 const currentPath = Astro.url.pathname;
-const pageTitle = pageTitles[currentPath] || "Sonny";
 ---
 
 <!-- pageTitles: Bestemmer titlen på hver side. 
@@ -29,7 +18,7 @@ pageTitle: Vælger den rigtige titel til siden.
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
 
-    <title>{pageTitle}</title>
+    <title>Sonny</title>
     <meta name="description" content="Discover Sonny's official website, explore our menu, book a table and learn more about Sonny." />
     <link rel="stylesheet" href="https://use.typekit.net/mev2dfh.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

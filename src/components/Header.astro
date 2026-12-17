@@ -93,7 +93,6 @@ import sonnyLOGO from "../assets/sonny_img/sonnylogo.svg";
     font-size: 30px;
     cursor: pointer;
     color: var(--darknavy);
-
   }
 
   .nav-grid {
@@ -155,14 +154,54 @@ import sonnyLOGO from "../assets/sonny_img/sonnylogo.svg";
 
   /* AKTIV SIDE - BOKS */
 
-  .nav-grid a[aria-current="page"] {
+  .nav-grid a[aria-current="page"]:not(.button) {
     border: 1px solid var(--darknavy);
     padding-inline: 2rem;
   }
 
-  .nav-grid a.button,
+  /* BOOKING - NORMAL */
+
+  .nav-grid a.button {
+    padding: 5px 40px;
+    background-color: var(--blue);
+    color: var(--darknavy);
+    text-decoration: none;
+    transition: 0.2s ease;
+    border: 3px solid var(--darknavy);
+  }
+
+  /* BOOKING - AKTIV SIDE */
+
   .nav-grid a.button[aria-current="page"] {
     border: 3px solid var(--darknavy);
+    background-color: var(--darknavy);
+    color: var(--blue);
+  }
+
+  /* AKTIV SIDE - BOKS */
+
+  .nav-grid a[aria-current="page"]:not(.button) {
+    border: 1px solid var(--darknavy);
+    padding-inline: 2rem;
+  }
+
+  /* BOOKING - NORMAL */
+
+  .nav-grid a.button {
+    padding: 5px 40px;
+    background-color: var(--blue);
+    color: var(--darknavy);
+    text-decoration: none;
+    transition: 0.2s ease;
+    border: 3px solid var(--darknavy);
+  }
+
+  /* BOOKING - AKTIV SIDE */
+
+  .nav-grid a.button[aria-current="page"] {
+    border: 3px solid var(--darknavy);
+    background-color: var(--darknavy);
+    color: var(--blue);
   }
 
   .instagram img {
